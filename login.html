@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <!-- Mise à jour du chemin du fichier CSS -->
+    <link rel="stylesheet" href="static/style.css">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' http://localhost:3000">
+</head>
+<body>
+    <div class="login-container">
+        <h2>Connexion</h2>
+        <form id="loginForm">
+            <label for="username">Nom d'utilisateur :</label>
+            <input type="text" name="username" id="username" required>
+            <label for="password">Mot de passe :</label>
+            <input type="password" name="password" id="password" required>
+            <button type="submit">Se connecter</button>
+        </form>
+        <div class="error-message" id="errorMessage"></div>
+    </div>
+
+    <!-- Ajouter la référence à login.js -->
+    <script src="login.js"></script>
+</body>
+</html>

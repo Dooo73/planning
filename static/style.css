@@ -1,0 +1,155 @@
+/* Styles communs */
+body {
+    font-family: 'Open Sans', sans-serif;
+    background-color: #f4f4f4;
+}
+
+/* Styles spécifiques pour login.html */
+.login-container {
+    width: 300px;
+    padding: 20px;
+    background: #fff;
+    box-shadow: 0 5px 15px rgba(73, 52, 52, 0.1);
+    border-radius: 8px;
+}
+
+input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button[type="submit"]:hover {
+    background: #0056b3;
+}
+
+.error-message {
+    color: red;
+    margin-top: 10px;
+}
+
+/* Styles spécifiques pour userManagement.html */
+.user-list {
+    margin-top: 20px;
+}
+
+.user-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+}
+
+.user-actions button {
+    margin: 0 5px;
+}
+
+/* Styles pour les boutons d'action */
+.button-voir {
+    background-color: #4CAF50; /* Vert */
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.button-voir:hover {
+    background-color: #45a049;
+}
+
+.button-modifier {
+    background-color: #FFC107; /* Ambre */
+    color: black; /* Texte en noir pour une meilleure lisibilité sur fond ambre */
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.button-modifier:hover {
+    background-color: #ffca2c;
+}
+
+.button-supprimer {
+    background-color: #F44336; /* Rouge */
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.button-supprimer:hover {
+    background-color: #e53935;
+}
+
+.button-ajouter {
+    background-color: #008CBA; /* Bleu */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.button-ajouter:hover {
+    background-color: #007ba7;
+    
+}
+/* Style de la fenêtre modale */
+.modal {
+    display: none; /* Caché par défaut */
+    position: fixed; /* Reste en place même lors du défilement */
+    z-index: 1; /* S'affiche au-dessus de tout */
+    left: 0;
+    top: 0;
+    width: 100%; /* Largeur totale */
+    height: 100%; /* Hauteur totale */
+    overflow: auto; /* Permet le défilement si nécessaire */
+    background-color: rgb(0,0,0); /* Couleur de fond */
+    background-color: rgba(0,0,0,0.4); /* Noir avec opacité */
+}
+
+/* Style du contenu de la modale */
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto; /* 15% du haut et centré horizontalement */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 30%; /* Largeur de la modale */
+}
+
+/* Style du bouton de fermeture */
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
