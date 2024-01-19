@@ -1,3 +1,6 @@
+require('dotenv').config(); 
+
+
 const { app, BrowserWindow } = require('electron');
 const express = require('express'); // Ajoute cette ligne pour importer Express
 const sequelize = require('./backend/database');

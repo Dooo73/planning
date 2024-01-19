@@ -1,3 +1,4 @@
+const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
 const { user } = require('../models/sequelizeModels');
 
@@ -8,18 +9,26 @@ const loginUser = async (req, res) => {
     try {
         const { username, password } = req.body;
         // Trouver l'utilisateur par username
-        const foundUser = await user.findOne({ where: { username } }); // Utilise un nom différent pour l'instance trouvée
+        const foundUser = await user.findOne({ where: { username } });
         if (!foundUser) {
             return res.status(401).json({ message: "Utilisateur non trouvé" });
         }
+
         // Comparer le mot de passe haché
         const match = await bcrypt.compare(password, foundUser.password);
         if (!match) {
             return res.status(401).json({ message: "Mot de passe incorrect" });
         }
-        // L'utilisateur est authentifié, créer un token ou une session selon ta logique d'authentification
-        // ...
-        res.status(200).json({ message: "Connexion réussie", user: foundUser });
+
+        // L'utilisateur est authentifié, créer un JWT
+        const token = jwt.sign(
+            { userId: foundUser.id, tenantId: foundUser.tenantId },
+            process.env.JWT_SECRET,
+            { expiresIn: '1h' }
+        );
+
+        // Renvoyer le token dans la réponse
+        res.status(200).json({ message: "Connexion réussie", token });
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
