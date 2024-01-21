@@ -153,3 +153,290 @@ button[type="submit"]:hover {
     text-decoration: none;
     cursor: pointer;
 }
+
+
+
+
+/* style spécifique pour planning */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Styles pour le conteneur principal */
+.planning-container {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: 70px 70px 250px;
+    gap: 10px;
+    padding: 10px;
+    background-color: #692ac7;
+    width: 80%;
+    margin: 20px auto;
+}
+
+/* Styles généraux pour toutes les cellules de fond */
+.cell-back {
+    background-color: #fff;
+    border: 1px solid #ddd;
+}
+
+.text-cell-pf,
+.text-cell-agence {
+    flex: 1;
+    margin: 5px;
+    padding: 5px;
+    background-color: #e3e3e3;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 50px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Styles généraux pour les titres */
+.cell-title {
+    position: absolute;
+    top: -13px;
+    left: 5px;
+    right: 5px;
+    background-color: transparent;
+    text-align: left;
+    margin: 0;
+    padding: 5px;
+    font-weight: bold;
+    color: black;
+    box-sizing: border-box;
+    font-size: clamp(8px, 1.5vw, 12px);
+    z-index: 2;
+}
+
+/* Styles spécifiques pour les zones contenant les cellules et les titres */
+.societe-area,
+.agence-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Styles pour la première ligne de cellules de fond */
+.pf {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    grid-row: 1;
+    grid-column: 1 / 7;
+    align-items: flex-end;
+}
+
+.cons {
+    display: flex;
+    position: relative;
+    grid-row: 1;
+    grid-column: 7 / 10;
+    align-items: flex-end;
+}
+
+.cons-title {
+    position: absolute;
+    top: -5px;
+    left: 5px;
+    width: calc(100% - 10px);
+    background-color: transparent;
+    text-align: left;
+    margin: 0;
+    padding: 5px;
+    font-weight: bold;
+    color: black;
+    box-sizing: border-box;
+    font-size: clamp(8px, 1.5vw, 12px);
+    z-index: 2;
+}
+
+.text-cell-cons {
+    flex: 1;
+    margin: 5px;
+    padding: 5px;
+    background-color: #ffc0ff;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 50px;
+    position: relative;
+    z-index: 1;
+}
+
+.defunt {
+    display: flex;
+    position: relative;
+    grid-row: 1;
+    grid-column: 10 / -1;
+    align-items: flex-end;
+}
+
+.defunt-title {
+    position: absolute;
+    top: -5px;
+    left: 5px;
+    width: calc(100% - 10px);
+    background-color: transparent;
+    text-align: left;
+    margin: 0;
+    padding: 5px;
+    font-weight: bold;
+    color: black;
+    box-sizing: border-box;
+    font-size: clamp(8px, 1.5vw, 12px);
+    z-index: 2;
+}
+
+.text-cell-defunt {
+    flex: 1;
+    margin: 5px;
+    padding: 5px;
+    background-color: #c0ffc0;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 50px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Styles pour la deuxième ligne de cellules de fond */
+.ordo {
+    display: flex;
+    position: relative;
+    grid-row: 2;
+    grid-column: 1 / 4;
+    align-items: flex-end;
+}
+
+.ordo-title {
+    position: absolute;
+    top: -5px;
+    left: 5px;
+    width: calc(100% - 10px);
+    background-color: transparent;
+    text-align: left;
+    margin: 0;
+    padding: 5px;
+    font-weight: bold;
+    color: black;
+    box-sizing: border-box;
+    z-index: 2;
+    font-size: clamp(8px, 1.5vw, 12px);
+}
+
+.text-cell-ordo {
+    flex: 1;
+    margin: 5px;
+    padding: 5px;
+    background-color: #ffc080;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 50px;
+    position: relative;
+    z-index: 1;
+}
+
+.equipe {
+    display: flex;
+    position: relative;
+    grid-row: 2;
+    grid-column: 4 / -1;
+    align-items: flex-end;
+}
+
+.equipe-title {
+    position: absolute;
+    top: -5px;
+    left: 5px;
+    width: calc(100% - 10px);
+    background-color: transparent;
+    text-align: left;
+    margin: 0;
+    padding: 5px;
+    font-weight: bold;
+    color: black;
+    box-sizing: border-box;
+    font-size: clamp(8px, 1.5vw, 12px);
+    z-index: 2;
+}
+
+.text-cell-porteur {
+    flex: 1;
+    margin: 5px;
+    padding: 5px;
+    background-color: #ffe0c0;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 50px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Barres verticale et horizontale */
+.vertical-bar {
+    grid-row: 3 / span 2;
+    grid-column: 1;
+    background-color: #bab0ff;
+}
+
+.horizontal-bar {
+    grid-row: 3 / span 2;
+    grid-column: 2 / -1;
+    background-color: #ffffff;
+}
+
+/* Grande cellule blanche pour le contenu */
+.large-cell {
+    grid-row: 5 / span 1;
+    grid-column: 2 / -1;
+}
+
+/* Styles pour le calendrier */
+#calendar {
+    width: 100%;
+    margin: 20px auto;
+    border-collapse: collapse;
+}
+
+#calendar h1 {
+    background-color: #3498db;
+    color: white;
+    padding: 10px;
+}
+
+#calendar th,
+#calendar td {
+    padding: 5px;
+    text-align: center;
+    border: 1px solid #ccc;
+}
+
+#calendar button {
+    margin-top: 10px;
+    padding: 5px 10px;
+}
+
+/* Autres styles */
+.commentaire {
+    margin-top: 20px;
+}

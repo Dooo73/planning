@@ -1,15 +1,16 @@
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
-const { user } = require('../models/sequelizeModels');
+const { UserModel } = require('../models/sequelizeModels');
 
 const saltRounds = 10;
+
 
 // Fonction pour la connexion d'un utilisateur
 const loginUser = async (req, res) => {
     try {
         const { username, password } = req.body;
         // Trouver l'utilisateur par username
-        const foundUser = await user.findOne({ where: { username } });
+        const foundUser = await UserModel.findOne({ where: { username } });
         if (!foundUser) {
             return res.status(401).json({ message: "Utilisateur non trouvé" });
         }
@@ -20,15 +21,26 @@ const loginUser = async (req, res) => {
             return res.status(401).json({ message: "Mot de passe incorrect" });
         }
 
-        // L'utilisateur est authentifié, créer un JWT
+        // L'utilisateur est authentifié, créer un JWT en incluant le rôle
         const token = jwt.sign(
-            { userId: foundUser.id, tenantId: foundUser.tenantId },
+            { userId: foundUser.id, tenantId: foundUser.tenantId, role: foundUser.role },
             process.env.JWT_SECRET,
             { expiresIn: '1h' }
         );
 
-        // Renvoyer le token dans la réponse
-        res.status(200).json({ message: "Connexion réussie", token });
+        // Renvoyer le token et le rôle dans la réponse
+        res.status(200).json({ message: "Connexion réussie", token, role: foundUser.role });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+// affiche la liste des utilisateurs
+const listUsers = async (req, res) => {
+    try {
+        // Récupère tous les utilisateurs de la base de données
+        const users = await UserModel.findAll();
+        res.status(200).json(users);
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
@@ -44,7 +56,7 @@ const createUser = async (req, res) => {
         const hashedPassword = await bcrypt.hash(password, saltRounds);
 
         // Crée un nouvel utilisateur avec le mot de passe haché
-        const newUser = await user.create({
+        const newUser = await UserModel.create({
             username,
             password: hashedPassword,
             role,
@@ -65,5 +77,6 @@ const createUser = async (req, res) => {
 
 module.exports = {
     createUser,
-    loginUser
+    loginUser,
+    listUsers 
 };

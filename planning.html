@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Planning du jour</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    <div id="calendar">
+        <h1>Calendrier</h1>
+        <!-- Bouton caché par défaut -->
+        <button id="userManagementButton" style="display:none;" onclick="location.href='userManagement.html'">Gestion des utilisateurs</button>
+            <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td id="date"></td>
+                </tr>
+            </tbody>
+        </table>
+        <button onclick="previousDay()">Jour précédent</button>
+        <button onclick="nextDay()">Jour suivant</button>
+    </div>
+
+    <div class="planning-container">
+        <div class="vertical-bar"></div>
+
+        <!-- Cellules PF et Agence -->
+        <div class="cell cell-small cell-back pf">
+            <div class="societe-area">
+                <div class="societe-title cell-title">Société</div>
+                <div class="text-cell-pf">Texte PF</div>
+            </div>
+            <div class="agence-area">
+                <div class="agence-title cell-title">Agence</div>
+                <div class="text-cell-agence">Texte Agence</div>
+            </div>
+        </div>
+
+        <!-- Cellule CONS -->
+        <div class="cell cell-small cell-back cons">
+            <div class="cons-title">Conseiller(ère)</div>
+            <div class="text-cell-cons">Texte CONS</div>
+        </div>
+
+        <!-- Cellule DEFUNT -->
+        <div class="cell cell-small cell-back defunt">
+            <div class="defunt-title">Défunt(e)</div>
+            <div class="text-cell-defunt">Texte DEFUNT</div>
+        </div>
+
+        <!-- Cellules ORDO et Équipe -->
+        <div class="cell cell-large cell-back ordo">
+            <div class="ordo-title">Ordonnateur(rice)</div>
+            <div class="text-cell-ordo">Texte ORDO</div>
+        </div>
+        <div class="cell cell-large cell-back equipe">
+            <div class="equipe-title">Équipe Porteurs</div>
+            <div class="text-cell-porteur">PORTEUR 1</div>
+            <div class="text-cell-porteur">PORTEUR 2</div>
+            <div class="text-cell-porteur">PORTEUR 3</div>
+            <div class="text-cell-porteur">PORTEUR 4</div>
+        </div>
+
+        <div class="horizontal-bar"></div>
+        <div class="large-cell"></div>
+    </div>
+
+    <div class="commentaire">
+        <strong>Commentaire:</strong>
+        <p>[Insérer le commentaire ici]</p>
+    </div>
+
+    <script src="planning.js"></script>
+</body>
+</html>

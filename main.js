@@ -15,7 +15,7 @@ expressApp.use(express.json()); // Middleware pour parser les requêtes JSON
 expressApp.use(cors()); // Pas besoin de spécifier une option si tu veux autoriser toutes les origines
 
 // Utiliser les routes utilisateur
-expressApp.use(userRoutes);
+expressApp.use('/api', userRoutes);
 
 // Démarrer le serveur Express sur le port 3000, en écoutant seulement sur localhost
 const PORT = 3000;
