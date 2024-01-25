@@ -20,42 +20,61 @@
             <h2>Nouvel Utilisateur</h2>
             
             <form id="addUserForm">
-
-                <label for="role">Rôle:</label>
+                <label for="role">Niveau d'accès:</label>
                 <select id="newRole" name="role">
                     <option value="SUPERVISEUR">SUPERVISEUR</option>
                     <option value="CONSEILLER">CONSEILLER</option>
                     <option value="AGENT">AGENT</option>
-                </select><br><br>
+                </select>
+            
 
                 <label for="firstname">Prénom:</label>
-                <input type="text" id="newFirstname" name="firstname" required><br><br>
-
+                <input type="text" id="newFirstname" name="firstname" required>
+               
                 <label for="lastname">Nom:</label>
-                <input type="text" id="newLastname" name="lastname" required><br><br>
+                <input type="text" id="newLastname" name="lastname" required>
 
-                <label for="username">Identifiant:</label>
-                <input type="text" id="newUsername" name="username" required><br><br>
+
+                <label for="username">Identifiant de connexion:</label>
+                <input type="text" id="newUsername" name="username" required>
 
                 <label for="password">Mot de passe:</label>
-                <input type="password" id="newPassword" name="password" required><br><br>
+                <input type="password" id="newPassword" name="password" required> 
 
+                
                 <label for="passwordConfirm">Confirmer le mot de passe:</label>
-                <input type="password" id="newPasswordConfirm" name="passwordConfirm" required><br><br>
-                <div id="errorMessage" class="error-message"></div> <!-- Élément pour le message d'erreur -->
+                <input type="password" id="newPasswordConfirm" name="passwordConfirm" required>
+                
+
+                <div id="errorMessage" class="error-message"></div>
                 <input type="submit" value="Enregistrer">
+
+                <!-- Champs optionnels -->
+                <label for="phoneNumber">Téléphone (Optionnel):</label>
+                <input type="text" id="newPhoneNumber" name="phoneNumber">
+                <label for="position">Poste (Optionnel):</label>
+                <input type="text" id="newPosition" name="position" list="positionList">
+                <datalist id="positionList">
+                    <option value="Directeur">
+                    <option value="Conseiller">
+                    <option value="Agent">
+                    <option value="Comptable">
+                    <!--autres postes ici si nécessaire -->
+                </datalist>
+                
             </form>
-        </div>
-    </div>
+            
     
     <!-- Fenêtre modale de confirmation -->
     <div id="confirmationModal" class="modal">
         <div class="modal-content">
+            <span class="close-confirmation">&times;</span> <!-- Bouton de fermeture ajouté -->
             <p>Utilisateur ajouté avec succès.</p>
             <button id="finishButton">Terminer</button>
             <button id="addAnotherUserButton">Ajouter un nouvel utilisateur</button>
         </div>
     </div>
+
 
     <!-- Le script JavaScript -->
     <script src="userManagement.js"></script>

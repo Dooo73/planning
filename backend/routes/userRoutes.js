@@ -1,20 +1,19 @@
 const express = require('express');
-const { createUser, loginUser, listUsers } = require('../controllers/userController');
+const { createUser, loginUser, listUsers, deleteUser } = require('../controllers/userController');
 const { verifyToken, verifyRole } = require('../middleware/verifyToken');
 const router = express.Router();
 
+// Route pour afficher la liste des utilisateurs (accessible uniquement par les superviseurs)
+router.get('/users', verifyToken, verifyRole('SUPERVISEUR'), listUsers);
 
-router.get('/users', verifyToken, verifyRole('SUPERVISEUR'), listUsers); // Utilise verifyToken et verifyRole
-
-// Route pour ajouter un nouvel utilisateur
-router.post('/user', verifyToken, createUser);
+// Route pour ajouter un nouvel utilisateur (la méthode POST sur '/api/users')
+router.post('/users', verifyToken, createUser);
 
 // Route pour la connexion d'un utilisateur
 router.post('/login', loginUser);
 
-// Route protégée qui nécessite un rôle SUPERVISEUR
-router.get('/some-protected-route', verifyRole('SUPERVISEUR'), (req, res) => {
-    // La logique de la route ici
-});
+// Ajouter cette ligne dans UserRoutes.js
+router.delete('/users/:id', verifyToken, verifyRole('SUPERVISEUR'), deleteUser);
+
 
 module.exports = router;

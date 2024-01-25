@@ -28,7 +28,8 @@ module.exports = (sequelize, DataTypes) => {
     },
     status: {
       type: DataTypes.ENUM('ACTIF', 'INACTIF'),
-      allowNull: false
+      allowNull: false,
+      defaultValue: 'ACTIF'
     },
     position: {
       type: DataTypes.STRING, // Ou ENUM si tu as une liste définie de postes

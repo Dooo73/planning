@@ -116,6 +116,14 @@ button[type="submit"]:hover {
     background-color: #007ba7;
     
 }
+
+/* Style pour les checkbox dans la liste des utilisateurs */
+.user-item .user-actions input[type="checkbox"] {
+    transform: scale(1.9); /* Augmente la taille */
+    cursor: not-allowed; /* Change le curseur pour indiquer que la checkbox est inutilisable */
+}
+
+
 /* Style de la fenêtre modale */
 .modal {
     display: none; /* Caché par défaut */
@@ -136,7 +144,10 @@ button[type="submit"]:hover {
     margin: 15% auto; /* 15% du haut et centré horizontalement */
     padding: 20px;
     border: 1px solid #888;
-    width: 30%; /* Largeur de la modale */
+    width: 50%; /* Ajuste la largeur de la modale */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centre les éléments */
 }
 
 /* Style du bouton de fermeture */
@@ -152,6 +163,131 @@ button[type="submit"]:hover {
     color: black;
     text-decoration: none;
     cursor: pointer;
+}
+
+.modal-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Aligner les éléments à gauche */
+    width: 200%; /* Augmente la largeur de la modale */
+    max-width: 800px; /* Ajoute une largeur maximale si nécessaire */
+}
+
+
+
+
+/* Organisation du formulaire dans la modale */
+.modal-content form {
+    display: grid;
+    grid-template-columns: auto auto auto auto; /* Quatre colonnes */
+    gap: 20px; /* Espace entre les colonnes */
+    align-items: center; /* Alignement vertical */
+}
+
+/* Étiquettes pour la première colonne */
+.modal-content form label[for="role"],
+.modal-content form label[for="firstname"],
+.modal-content form label[for="lastname"], 
+.modal-content form label[for="position"]{
+    grid-column: 1; /* Première colonne pour les étiquettes */
+}
+
+/* Champs de texte pour la deuxième colonne */
+.modal-content form #newRole,
+.modal-content form #newFirstname,
+.modal-content form #newLastname,
+.modal-content form #newPosition  {
+    grid-column: 2; /* Deuxième colonne pour les champs */
+}
+
+/* Étiquettes pour la troisième colonne */
+.modal-content form label[for="username"],
+.modal-content form label[for="password"],
+.modal-content form label[for="passwordConfirm"],
+.modal-content form label[for="phoneNumber"] {
+    grid-column: 3; /* Troisième colonne pour les étiquettes */
+}
+
+/* Champs de texte pour la quatrième colonne */
+.modal-content form #newUsername,
+.modal-content form #newPassword,
+.modal-content form #newPasswordConfirm,
+.modal-content form #newPhoneNumber {
+    grid-column: 4; /* Quatrième colonne pour les champs */
+}
+
+/* Ajustement des lignes pour chaque groupe de champs */
+.modal-content form label[for="role"],
+.modal-content form #newRole {
+    grid-row: 1;
+}
+
+.modal-content form label[for="firstname"],
+.modal-content form #newFirstname {
+    grid-row: 2;
+}
+
+.modal-content form label[for="lastname"],
+.modal-content form #newLastname {
+    grid-row: 3;
+}
+
+.modal-content form label[for="username"],
+.modal-content form #newUsername {
+    grid-row: 1; /* Alignement avec 'Rôle' */
+}
+
+.modal-content form label[for="password"],
+.modal-content form #newPassword {
+    grid-row: 2; /* Alignement avec 'Prénom' */
+}
+
+.modal-content form label[for="passwordConfirm"],
+.modal-content form #newPasswordConfirm {
+    grid-row: 3; /* Alignement avec 'Nom' */
+}
+
+/* Bouton 'Enregistrer' */
+.modal-content form input[type="submit"] {
+    grid-column: 2 / 4; /* S'étend de la colonne 2 à la colonne 3 */
+    padding: 10px 0; /* Ajuste la hauteur du bouton */
+    width: 100%; /* Utilise toute la largeur disponible de la grille */
+    font-size: 1rem; /* Taille de la police */
+    background-color: #007bff; /* Couleur de fond */
+    color: white; /* Couleur du texte */
+    border: none; /* Pas de bordure */
+    border-radius: 5px; /* Bordures arrondies */
+    cursor: pointer; /* Change le curseur en pointeur */
+    transition: background-color 0.3s ease; /* Transition douce pour l'effet de survol */
+    justify-self: stretch; /* Étire le bouton pour remplir la cellule de la grille */
+}
+
+/* Effet de survol pour le bouton 'Enregistrer' */
+.modal-content form input[type="submit"]:hover {
+    background-color: #0056b3; /* Couleur de fond plus foncée au survol */
+}
+
+/* Si tu veux centrer le bouton horizontalement entre la deuxième et la troisième colonne, utilise ceci : */
+.modal-content form input[type="submit"] {
+    justify-self: center; /* Centre le bouton horizontalement dans la cellule */
+}
+
+
+.modal-content form label[for="position"],
+.modal-content form #newPosition{
+    grid-row: 6; 
+}
+
+.modal-content form label[for="phoneNumber"],
+.modal-content form #newPhoneNumber{
+    grid-row: 6; 
+}
+
+
+.error-message {
+    grid-column: 1 / -1; /* S'étend sur toutes les colonnes */
+    text-align: center; /* Centre le message d'erreur */
+    grid-row: 4; /* Sixième ligne */
 }
 
 

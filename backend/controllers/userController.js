@@ -52,6 +52,12 @@ const createUser = async (req, res) => {
     try {
         const { username, password, role, firstName, lastName, phoneNumber, status, position } = req.body;
 
+        // Vérifier si l'utilisateur existe déjà
+        const existingUser = await UserModel.findOne({ where: { username } });
+        if (existingUser) {
+            return res.status(400).json({ error: "Cet Identifiant existe déjà." });
+        }
+
         // Hache le mot de passe avant de le stocker dans la base de données
         const hashedPassword = await bcrypt.hash(password, saltRounds);
 
@@ -63,7 +69,7 @@ const createUser = async (req, res) => {
             firstName,
             lastName,
             phoneNumber,
-            status,
+            status: status || 'ACTIF',
             position
         });
 
@@ -75,8 +81,24 @@ const createUser = async (req, res) => {
     }
 };
 
+// Fonction pour supprimer un utilisateur
+const deleteUser = async (req, res) => {
+    try {
+        const userId = req.params.id;
+        const user = await UserModel.findByPk(userId);
+        if (!user) {
+            return res.status(404).json({ message: "Utilisateur non trouvé" });
+        }
+        await user.destroy();
+        res.status(200).json({ message: "Utilisateur supprimé avec succès" });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
 module.exports = {
     createUser,
     loginUser,
-    listUsers 
+    listUsers,
+    deleteUser,
 };
