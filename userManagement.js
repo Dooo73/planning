@@ -6,6 +6,55 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.getElementById('addUserModal').style.display = 'block';
     });
 
+    document.getElementById('closeAddUserModal').addEventListener('click', function() {
+        document.getElementById('addUserModal').style.display = 'none';
+    });
+
+
+     // Gestionnaire pour confirmer la suppression d'un utilisateur
+     document.getElementById('confirmDeleteButton').addEventListener('click', async function() {
+        const userId = document.getElementById('deleteConfirmationModal').getAttribute('data-user-id');
+        if (!userId) return;
+    
+        const token = localStorage.getItem('token');
+        try {
+            const response = await fetch(`http://localhost:3000/api/users/${userId}`, {
+                method: 'DELETE',
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+    
+            if (response.ok) {
+                document.getElementById('successMessage').textContent = 'Utilisateur supprimé avec succès.';
+                document.getElementById('successModal').style.display = 'block';
+                await loadUsers();
+            } else {
+                const errorResponse = await response.json();
+                // Gérer l'affichage des messages d'erreur ici
+            }
+        } catch (error) {
+            console.error('Erreur lors de la suppression de l\'utilisateur:', error);
+            // Gérer l'affichage des messages d'erreur ici
+        }
+        document.getElementById('deleteConfirmationModal').style.display = 'none';
+    });
+    
+        // Fermer la modale de succès avec l'icône de fermeture
+document.getElementById('closeSuccessModalIcon').addEventListener('click', function() {
+    document.getElementById('successModal').style.display = 'none';
+});
+
+// Fermer la modale de succès avec le bouton "Fermer"
+document.getElementById('closeSuccessModalButton').addEventListener('click', function() {
+    document.getElementById('successModal').style.display = 'none';
+});
+
+    
+
+// Gestionnaire pour annuler la suppression d'un utilisateur
+document.getElementById('cancelDeleteButton').addEventListener('click', function() {
+    document.getElementById('deleteConfirmationModal').style.display = 'none';
+});
+
     document.getElementById('addUserForm').addEventListener('submit', async function(e) {
         e.preventDefault();
 
@@ -18,6 +67,17 @@ document.addEventListener('DOMContentLoaded', async () => {
         const phoneNumber = document.getElementById('newPhoneNumber').value.trim();
         const position = document.getElementById('newPosition').value;
         const errorMessage = document.getElementById('errorMessage');
+
+
+        if (!validateInput(username) || !validateInput(firstName) || !validateInput(lastName)) {
+            errorMessage.textContent = "Les champs ne doivent contenir que des lettres, des chiffres, des tirets et des espaces.";
+            errorMessage.style.display = 'block';
+            return;
+        } else {
+            errorMessage.style.display = 'none';
+        }
+        
+
 
         if (password !== passwordConfirm) {
             errorMessage.textContent = "Les mots de passe ne correspondent pas.";
@@ -55,6 +115,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     document.querySelector('.close').addEventListener('click', function() {
+        
         document.getElementById('addUserModal').style.display = 'none';
     });
 
@@ -77,6 +138,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         console.error('Le bouton de fermeture de la fenêtre de confirmation est introuvable.');
     }
 });
+
+
+
+
+
 
 async function loadUsers() {
     const token = localStorage.getItem('token');
@@ -117,25 +183,17 @@ function editUser(userId) {
 }
 
 async function deleteUser(userId, username) {
-    const confirmation = confirm(`Etes-vous sûrs de vouloir supprimer définitivement l'utilisateur ${username} ? Cette action est irréversible et l'utilisateur ne pourra plus se connecter.`);
-    if (confirmation) {
-        const token = localStorage.getItem('token');
-        const response = await fetch(`http://localhost:3000/api/users/${userId}`, {
-            method: 'DELETE',
-            headers: {
-                'Authorization': `Bearer ${token}`
-            }
-        });
-
-        if (response.ok) {
-            alert('Utilisateur supprimé avec succès.');
-            await loadUsers();
-        } else {
-            const errorResponse = await response.json();
-            alert('Erreur lors de la suppression de l\'utilisateur: ' + errorResponse.message);
-        }
-    }
+    // Prépare et affiche la modale de confirmation
+    document.getElementById('deleteConfirmationMessage').innerHTML = `Etes-vous sûrs de vouloir supprimer définitivement l'utilisateur <strong>${username}</strong> ?<br><br>Cette action est irréversible et l'utilisateur ne pourra plus se connecter.`;
+    document.getElementById('deleteConfirmationModal').setAttribute('data-user-id', userId);
+    document.getElementById('deleteConfirmationModal').style.display = 'block';
 }
+
+function validateInput(input) {
+    const regex = /^[a-zA-Z0-9- ]+$/;  // Autorise lettres, chiffres, tirets et espaces
+    return regex.test(input);
+}
+
 
 function resetAddUserForm() {
     document.getElementById('newUsername').value = '';
@@ -149,7 +207,7 @@ function resetAddUserForm() {
     document.getElementById('errorMessage').textContent = '';
     document.getElementById('errorMessage').style.display = 'none';
 }
-console.log("Avant l'appel à showConfirmationModal");
+
 function showConfirmationModal() {
     console.log('showConfirmationModal appelée');
     const confirmationModal = document.getElementById('confirmationModal');
@@ -161,4 +219,4 @@ function showConfirmationModal() {
     }
 }
 
-console.log("Après l'appel à showConfirmationModal");
+

@@ -151,29 +151,92 @@ button[type="submit"]:hover {
 }
 
 /* Style du bouton de fermeture */
-.close {
-    color: #aaa;
-    float: right;
-    font-size: 28px;
-    font-weight: bold;
+.close, .close-confirmation, .close-delete-confirmation {
+    display: none;
 }
 
-.close:hover,
+
 .close:focus {
-    color: black;
-    text-decoration: none;
-    cursor: pointer;
+    display: none;
 }
 
-.modal-content {
+.confirmation-buttons {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start; /* Aligner les éléments à gauche */
-    width: 200%; /* Augmente la largeur de la modale */
-    max-width: 800px; /* Ajoute une largeur maximale si nécessaire */
+    justify-content: center;
+    gap: 40px; /* Espace entre les boutons */
+}
+
+.button-action {
+    background-color: #008CBA;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
 }
 
 
+#addAnotherUserButton:hover {
+    background-color: #007ba7;
+}
+
+.button-fermer {
+    background-color: #00244a; 
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin-top: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.button-fermer:hover {
+    background-color: #003a77;
+}
+
+/* Styles pour les boutons d'action dans la modale de suppression */
+.delete-confirmation-buttons {
+    
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* Espace entre les boutons */
+    margin-top: 20px; /* Espace au-dessus des boutons */
+}
+
+.button-confirmer { 
+    background-color: #008CBA;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin-top: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+
+}
+.button-annuler {
+    background-color: #00244a; 
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin-top: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+
+.button-confirmer:hover {
+    background-color: #007ba7;
+}
+
+
+
+.button-annuler:hover {
+    background-color: #003a77;
+}
 
 
 /* Organisation du formulaire dans la modale */
@@ -247,11 +310,31 @@ button[type="submit"]:hover {
     grid-row: 3; /* Alignement avec 'Nom' */
 }
 
+/* Style pour le bouton 'Fermer' */
+.button-close-modal {
+    grid-column: 2 ; 
+    padding: 10px 0; /* Ajuste la hauteur du bouton */
+    width: 60%; /* Utilise toute la largeur disponible de la grille */
+    font-size: 1rem; /* Taille de la police */
+    background-color: #00244a; /* Exemple de couleur rouge */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: 1rem;
+    margin-left: 30px;
+}
+
+.button-close-modal:hover {
+    background-color: #003a77; /* Couleur plus foncée au survol */
+}
 /* Bouton 'Enregistrer' */
 .modal-content form input[type="submit"] {
-    grid-column: 2 / 4; /* S'étend de la colonne 2 à la colonne 3 */
+    grid-column: 3; 
     padding: 10px 0; /* Ajuste la hauteur du bouton */
-    width: 100%; /* Utilise toute la largeur disponible de la grille */
+    width: 150%; /* Utilise toute la largeur disponible de la grille */
     font-size: 1rem; /* Taille de la police */
     background-color: #007bff; /* Couleur de fond */
     color: white; /* Couleur du texte */
@@ -260,6 +343,7 @@ button[type="submit"]:hover {
     cursor: pointer; /* Change le curseur en pointeur */
     transition: background-color 0.3s ease; /* Transition douce pour l'effet de survol */
     justify-self: stretch; /* Étire le bouton pour remplir la cellule de la grille */
+    margin-right: 8px;
 }
 
 /* Effet de survol pour le bouton 'Enregistrer' */

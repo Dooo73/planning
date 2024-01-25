@@ -47,7 +47,8 @@
                 
 
                 <div id="errorMessage" class="error-message"></div>
-                <input type="submit" value="Enregistrer">
+                <button type="button" id="closeAddUserModal" class="button-close-modal">Fermer</button>
+                <input type="submit" value="Créer l'Utilisateur">
 
                 <!-- Champs optionnels -->
                 <label for="phoneNumber">Téléphone (Optionnel):</label>
@@ -68,14 +69,40 @@
     </div>
 
      <!-- Fenêtre modale de confirmation -->
-    <div id="confirmationModal" class="modal">
+     <div id="confirmationModal" class="modal">
         <div class="modal-content">
-            <span class="close-confirmation">&times;</span>
             <p>Utilisateur ajouté avec succès.</p>
-            <button id="finishButton">Terminer</button>
-            <button id="addAnotherUserButton">Ajouter un nouvel utilisateur</button>
+            <div class="confirmation-buttons">
+                <button id="finishButton" class="button-annuler">Terminer</button>
+                <button id="addAnotherUserButton" class="button-confirmer">Ajouter un nouvel utilisateur</button>
+            </div>
         </div>
     </div>
+    
+
+    <div id="deleteConfirmationModal" class="modal">
+        <div class="modal-content">
+            <span class="close-delete-confirmation">&times;</span>
+            <p id="deleteConfirmationMessage"></p>
+            <div class="delete-confirmation-buttons">
+                <button id="cancelDeleteButton" class="button-annuler">Annuler</button>
+                <button id="confirmDeleteButton" class="button-confirmer">Confirmer</button>
+            </div>
+        </div>
+    </div>
+    
+            
+        <!-- Modale de succès -->
+        <div id="successModal" class="modal">
+            <div class="modal-content">
+                <span class="close" id="closeSuccessModalIcon">&times;</span>
+                <p id="successMessage"></p>
+                <button id="closeSuccessModalButton" class="button-fermer">Fermer</button>
+            </div>
+        </div>
+
+
+
 
     <!-- Le script JavaScript -->
     <script src="userManagement.js"></script>
