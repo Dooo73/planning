@@ -124,6 +124,9 @@ button[type="submit"]:hover {
 }
 
 
+
+
+
 /* Style de la fenêtre modale */
 .modal {
     display: none; /* Caché par défaut */
@@ -149,6 +152,8 @@ button[type="submit"]:hover {
     flex-direction: column;
     align-items: center; /* Centre les éléments */
 }
+
+
 
 /* Style du bouton de fermeture */
 .close, .close-confirmation, .close-delete-confirmation {
@@ -243,9 +248,12 @@ button[type="submit"]:hover {
 .modal-content form {
     display: grid;
     grid-template-columns: auto auto auto auto; /* Quatre colonnes */
-    gap: 20px; /* Espace entre les colonnes */
+    grid-template-rows: auto auto auto auto auto auto 1fr; /* Sept lignes avec un espace réduit pour la dernière ligne */
+    gap: 20px; /* Espace uniforme entre les colonnes */
+    /* row-gap: 10px; /* Espace réduit entre les lignes */
     align-items: center; /* Alignement vertical */
 }
+
 
 /* Étiquettes pour la première colonne */
 .modal-content form label[for="role"],
@@ -259,7 +267,11 @@ button[type="submit"]:hover {
 .modal-content form #newRole,
 .modal-content form #newFirstname,
 .modal-content form #newLastname,
-.modal-content form #newPosition  {
+.modal-content form #newPosition,
+.modal-content form #subPositionResponsable,
+.modal-content form #subPositionDirecteur,
+.modal-content form #subPositionAssistant,
+.modal-content form #subPositionAgent {
     grid-column: 2; /* Deuxième colonne pour les champs */
 }
 
@@ -359,13 +371,25 @@ button[type="submit"]:hover {
 
 .modal-content form label[for="position"],
 .modal-content form #newPosition{
+    
     grid-row: 6; 
 }
+
+.modal-content form #subPositionResponsable,
+.modal-content form #subPositionDirecteur,
+.modal-content form #subPositionAssistant,
+.modal-content form #subPositionAgent {
+    display: none;
+    grid-row: 6; 
+    margin-top: 65px;
+}
+
 
 .modal-content form label[for="phoneNumber"],
 .modal-content form #newPhoneNumber{
     grid-row: 6; 
 }
+
 
 
 .error-message {

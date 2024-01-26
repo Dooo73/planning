@@ -53,15 +53,75 @@
                 <!-- Champs optionnels -->
                 <label for="phoneNumber">Téléphone (Optionnel):</label>
                 <input type="text" id="newPhoneNumber" name="phoneNumber">
+
+
+
+                <!-- Position principale -->
                 <label for="position">Poste (Optionnel):</label>
-                <input type="text" id="newPosition" name="position" list="positionList">
+                <input type="text" id="newPosition" name="position" list="positionList" onchange="checkPosition(this.value)">
                 <datalist id="positionList">
-                    <option value="Directeur">
-                    <option value="Conseiller">
-                    <option value="Agent">
-                    <option value="Comptable">
-                    <!--autres postes ici si nécessaire -->
+                    <!-- Tes options ici -->
+                    <option value="Agent(e)"></option>
+                    <option value="Assistant(e)"></option>
+                    <option value="Chauffeur(euse)"></option>
+                    <option value="Chauffeur(euse) porteur(se)"></option>
+                    <option value="Comptable"></option>
+                    <option value="Conducteur(trice) de four"></option>
+                    <option value="Conseiller(ère) funéraire"></option>
+                    <option value="Directeur(trice)"></option>
+                    <option value="Gestionnaire d'équipe d'exploitation"></option>
+                    <option value="Graveur(euse)"></option>
+                    <option value="Maître(sse) de cérémonie"></option>
+                    <option value="Marbrier(ère)"></option>
+                    <option value="Planificateur(trice)"></option>
+                    <option value="Porteur"></option>
+                    <option value="Ressources humaines"></option>
+                    <option value="Responsable"></option>
+                    <option value="Thanatopracteur(trice)"></option>
+
+                    <!-- Autres options -->
                 </datalist>
+
+
+                 <!-- Sous-position -->
+
+                <label for="subPositionDirecteur" id="labelSubPositionDirecteur" style="display: none;"></label>
+                <select id="subPositionDirecteur" name="subPositionDirecteur" style="display: none;">
+                    <option value="secteur">secteur</option>
+                    <option value="crématorium">crématorium</option>
+                    <option value="RH">RH</option>
+                </select>
+
+               
+                <select id="subPositionResponsable" name="subPositionResponsable" style="display: none;">
+                    <option value="communication">communication</option>
+                    <option value="comptabilité">comptabilité</option>
+                    <option value="crématorium">crématorium</option>
+                    <option value="d'agence">d'agence</option>
+                    <option value="fossoyage">fossoyage</option>
+                    <option value="logistique">logistique</option>
+                    <option value="marbrerie">marbrerie</option>
+                    <option value="planning">planning</option>
+                    <option value="prévoyance">prévoyance</option>
+                    <option value="thanatopraxie">thanatopraxie</option> 
+                </select>
+                
+                <select id="subPositionAssistant" name="subPositionAssistant" style="display: none;">
+                    <option value="comptable">comptable</option>
+                    <option value="de direction">de direction</option>
+                    <option value="marbrerie">marbrerie</option>
+                    <option value="planning">planning</option>
+                    <option value="prévoyance">prévoyance</option>
+                    <option value="thanatopraxie">thanatopraxie</option> 
+                </select>
+                
+                <select id="subPositionAgent" name="subPositionAgent" style="display: none;">
+                    <option value="d'accueil">d'accueil</option>
+                    <option value="chambre funéraire">chambre funéraire</option>
+                    <option value="crématorium">crématorium</option>
+                    <option value="maintenance">maintenance</option>
+                </select>
+
                 
             </form>
             

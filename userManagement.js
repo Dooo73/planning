@@ -219,4 +219,53 @@ function showConfirmationModal() {
     }
 }
 
+// Fonction pour vérifier et afficher la liste déroulante appropriée
+function checkPosition(value) {
+    var subPositionResponsable = document.getElementById('subPositionResponsable');
+    var subPositionDirecteur = document.getElementById('subPositionDirecteur');
+    var subPositionAgent = document.getElementById('subPositionAgent');
+    var subPositionAssistant = document.getElementById('subPositionAssistant');
 
+    // Cache toutes les sous-listes
+    subPositionResponsable.style.display = 'none';
+    subPositionDirecteur.style.display = 'none';
+    subPositionAgent.style.display = 'none';
+    subPositionAssistant.style.display = 'none';
+
+    // Affiche la sous-liste appropriée en fonction de la valeur sélectionnée
+    if (value === 'Responsable') {
+        subPositionResponsable.style.display = 'block';
+    } else if (value === 'Directeur(trice)') {
+        subPositionDirecteur.style.display = 'block';
+    } else if (value === 'Agent(e)') {
+        subPositionAgent.style.display = 'block';
+    } else if (value === 'Assistant(e)') {
+        subPositionAssistant.style.display = 'block';
+    }
+}
+
+// Gestionnaire d'événements pour la sélection de la position principale
+document.getElementById('newPosition').addEventListener('change', function() {
+    checkPosition(this.value);
+});
+
+// Gestionnaire d'événements pour la sélection dans les listes de sous-positions
+document.getElementById('subPositionResponsable').addEventListener('change', function() {
+    updatePosition('Responsable', this);
+});
+document.getElementById('subPositionDirecteur').addEventListener('change', function() {
+    updatePosition('Directeur(trice)', this);
+});
+document.getElementById('subPositionAgent').addEventListener('change', function() {
+    updatePosition('Agent(e)', this);
+});
+document.getElementById('subPositionAssistant').addEventListener('change', function() {
+    updatePosition('Assistant(e)', this);
+});
+
+// Fonction pour mettre à jour la position principale et masquer la sous-liste
+function updatePosition(mainPosition, subPositionElement) {
+    var newPosition = document.getElementById('newPosition');
+    newPosition.value = mainPosition + ' ' + subPositionElement.value; // Ajoute la sélection à la valeur actuelle
+    subPositionElement.style.display = 'none'; // Masque la liste déroulante
+}
