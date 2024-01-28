@@ -369,7 +369,7 @@ function resetAddUserForm() {
     document.getElementById('newUsername').value = '';
     document.getElementById('newPassword').value = '';
     document.getElementById('newPasswordConfirm').value = '';
-    document.getElementById('newRole').value = 'SUPERVISEUR';
+    document.getElementById('newRole').value = 'AGENT';
     document.getElementById('newFirstname').value = '';
     document.getElementById('newLastname').value = '';
     document.getElementById('newPosition').value = '';

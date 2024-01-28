@@ -479,6 +479,21 @@ button[type="submit"]:hover {
     background-color: #003a77; 
 }
 
+#newRole {
+    background-color: #f2f2f2; /* Couleur de fond */
+    color: #333;               /* Couleur du texte */
+    padding: 10px;             /* Padding pour plus d'espace à l'intérieur */
+    border: 1px solid #ddd;    /* Bordure subtile */
+    border-radius: 5px;        /* Bordures arrondies */
+    font-size: 16px;           /* Taille de police */
+    cursor: pointer;           /* Curseur en forme de main au survol */
+}
+
+/* Styliser également l'option survolée */
+#newRole:hover {
+    background-color: #e6e6e6;
+}
+
 
 /* style spécifique pour planning */
 body {
