@@ -244,13 +244,18 @@ button[type="submit"]:hover {
 }
 
 
+
+
+
+
+
 /* Organisation du formulaire dans la modale */
 .modal-content form {
     display: grid;
     grid-template-columns: auto auto auto auto; /* Quatre colonnes */
     grid-template-rows: auto auto auto auto auto auto 1fr; /* Sept lignes avec un espace réduit pour la dernière ligne */
     gap: 20px; /* Espace uniforme entre les colonnes */
-    /* row-gap: 10px; /* Espace réduit entre les lignes */
+    row-gap: 10px; /* Espace réduit entre les lignes */
     align-items: center; /* Alignement vertical */
 }
 
@@ -259,7 +264,9 @@ button[type="submit"]:hover {
 .modal-content form label[for="role"],
 .modal-content form label[for="firstname"],
 .modal-content form label[for="lastname"], 
-.modal-content form label[for="position"]{
+.modal-content form label[for="position"],
+.modal-content form label[id="labelPosition2"],
+.modal-content form label[id="labelPosition3"]{
     grid-column: 1; /* Première colonne pour les étiquettes */
 }
 
@@ -268,6 +275,8 @@ button[type="submit"]:hover {
 .modal-content form #newFirstname,
 .modal-content form #newLastname,
 .modal-content form #newPosition,
+.modal-content form #newPosition2,
+.modal-content form #newPosition3,
 .modal-content form #subPositionResponsable,
 .modal-content form #subPositionDirecteur,
 .modal-content form #subPositionAssistant,
@@ -368,11 +377,40 @@ button[type="submit"]:hover {
     justify-self: center; /* Centre le bouton horizontalement dans la cellule */
 }
 
+.add-position-button {
+    display: block; /* Pour que le bouton apparaisse sur sa propre ligne */
+    width: 30px; /* Largeur du bouton */
+    height: 30px; /* Hauteur du bouton */
+    background-color: green; /* Couleur de fond verte */
+    color: white; /* Couleur du texte en blanc */
+    border: none; /* Pas de bordure */
+    border-radius: 5px; /* Coins arrondis */
+    margin: 10px 0; /* Marge pour le décoller des autres éléments */
+    cursor: pointer; /* Changement du curseur pour indiquer qu'il s'agit d'un bouton */
+    font-size: 1.5rem; /* Taille du symbole + */
+    line-height: 30px; /* Centrer verticalement le symbole + */
+    text-align: center; /* Centrer horizontalement le symbole + */
+    grid-column: 1;
+    grid-row: 6;
+    margin-top: 65px
+}
 
 .modal-content form label[for="position"],
 .modal-content form #newPosition{
     
     grid-row: 6; 
+}
+
+.modal-content form label[id="labelPosition2"],
+.modal-content form #newPosition2 {
+    grid-row: 7; 
+    
+}
+
+.modal-content form label[id="labelPosition3"],
+.modal-content form #newPosition3 {
+    grid-row: 8; 
+    
 }
 
 .modal-content form #subPositionResponsable,

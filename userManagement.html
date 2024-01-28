@@ -57,7 +57,7 @@
 
 
                 <!-- Position principale -->
-                <label for="position">Poste (Optionnel):</label>
+                <label id="labelPosition1" for="position">Poste (Optionnel):</label>
                 <input type="text" id="newPosition" name="position" list="positionList" onchange="checkPosition(this.value)">
                 <datalist id="positionList">
                     <!-- Tes options ici -->
@@ -82,51 +82,73 @@
                     <!-- Autres options -->
                 </datalist>
 
+                <button type="button" id="addPositionButton" class="add-position-button">+</button>
+
+                <label id="labelPosition2" for="newPosition2" style="display: none;">Poste 2:</label>
+                <input type="text" id="newPosition2" name="position2" list="positionList" style="display: none;" onchange="checkPosition(this.value, '2')">
+                 
+                <label id="labelPosition3" for="newPosition3" style="display: none;">Poste 3:</label>
+                <input type="text" id="newPosition3" name="position3" list="positionList" style="display: none;" onchange="checkPosition(this.value, '3')">
+               
 
                  <!-- Sous-position -->
+                    <label for="subPositionDirecteur" id="labelSubPositionDirecteur" style="display: none;"></label>
+                    <select id="subPositionDirecteur" name="subPositionDirecteur" style="display: none;">
+                        <option value="secteur">secteur</option>
+                        <option value="crématorium">crématorium</option>
+                        <option value="RH">RH</option>
+                    </select>
 
-                <label for="subPositionDirecteur" id="labelSubPositionDirecteur" style="display: none;"></label>
-                <select id="subPositionDirecteur" name="subPositionDirecteur" style="display: none;">
-                    <option value="secteur">secteur</option>
-                    <option value="crématorium">crématorium</option>
-                    <option value="RH">RH</option>
-                </select>
-
-               
-                <select id="subPositionResponsable" name="subPositionResponsable" style="display: none;">
-                    <option value="communication">communication</option>
-                    <option value="comptabilité">comptabilité</option>
-                    <option value="crématorium">crématorium</option>
-                    <option value="d'agence">d'agence</option>
-                    <option value="fossoyage">fossoyage</option>
-                    <option value="logistique">logistique</option>
-                    <option value="marbrerie">marbrerie</option>
-                    <option value="planning">planning</option>
-                    <option value="prévoyance">prévoyance</option>
-                    <option value="thanatopraxie">thanatopraxie</option> 
-                </select>
                 
-                <select id="subPositionAssistant" name="subPositionAssistant" style="display: none;">
-                    <option value="comptable">comptable</option>
-                    <option value="de direction">de direction</option>
-                    <option value="marbrerie">marbrerie</option>
-                    <option value="planning">planning</option>
-                    <option value="prévoyance">prévoyance</option>
-                    <option value="thanatopraxie">thanatopraxie</option> 
-                </select>
-                
-                <select id="subPositionAgent" name="subPositionAgent" style="display: none;">
-                    <option value="d'accueil">d'accueil</option>
-                    <option value="chambre funéraire">chambre funéraire</option>
-                    <option value="crématorium">crématorium</option>
-                    <option value="maintenance">maintenance</option>
-                </select>
-
+                    <select id="subPositionResponsable" name="subPositionResponsable" style="display: none;">
+                        <option value="communication"> </option>
+                        <option value="communication">communication</option>
+                        <option value="comptabilité">comptabilité</option>
+                        <option value="crématorium">crématorium</option>
+                        <option value="d'agence">d'agence</option>
+                        <option value="fossoyage">fossoyage</option>
+                        <option value="logistique">logistique</option>
+                        <option value="marbrerie">marbrerie</option>
+                        <option value="planning">planning</option>
+                        <option value="prévoyance">prévoyance</option>
+                        <option value="thanatopraxie">thanatopraxie</option> 
+                    </select>
+                    
+                    <select id="subPositionAssistant" name="subPositionAssistant" style="display: none;">
+                        <option value="communication"> </option>
+                        <option value="comptable">comptable</option>
+                        <option value="de direction">de direction</option>
+                        <option value="marbrerie">marbrerie</option>
+                        <option value="planning">planning</option>
+                        <option value="prévoyance">prévoyance</option>
+                        <option value="thanatopraxie">thanatopraxie</option> 
+                    </select>
+                    
+                    <select id="subPositionAgent" name="subPositionAgent" style="display: none;">
+                        <option value="communication"> </option>
+                        <option value="d'accueil">d'accueil</option>
+                        <option value="chambre funéraire">chambre funéraire</option>
+                        <option value="crématorium">crématorium</option>
+                        <option value="maintenance">maintenance</option>
+                    </select>
+              
                 
             </form>
             
         </div>
     </div>
+
+    <!-- Fenêtre modale pour le choix de genre -->
+        <div id="inclusiveWritingModal" class="modal">
+            <div class="modal-content">
+                <h2>Choisir le genre du poste</h2>
+                <div id="positionOptions"></div> <!-- Ici, les options seront ajoutées dynamiquement -->
+                <button id="ignoreInclusiveWriting" class="button">Ignorer</button>
+            </div>
+        </div>
+
+
+
 
      <!-- Fenêtre modale de confirmation -->
      <div id="confirmationModal" class="modal">

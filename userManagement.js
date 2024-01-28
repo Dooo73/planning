@@ -1,6 +1,14 @@
 document.addEventListener('DOMContentLoaded', async () => {
     await loadUsers();
 
+    // Initialisation des éléments de sous-position
+    var subPositionResponsable = document.getElementById('subPositionResponsable');
+    var subPositionDirecteur = document.getElementById('subPositionDirecteur');
+    var subPositionAgent = document.getElementById('subPositionAgent');
+    var subPositionAssistant = document.getElementById('subPositionAssistant');
+
+    
+
     document.getElementById('addUserButton').addEventListener('click', function() {
         resetAddUserForm();
         document.getElementById('addUserModal').style.display = 'block';
@@ -8,8 +16,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     document.getElementById('closeAddUserModal').addEventListener('click', function() {
         document.getElementById('addUserModal').style.display = 'none';
+        resetAddUserForm();
     });
-
 
      // Gestionnaire pour confirmer la suppression d'un utilisateur
      document.getElementById('confirmDeleteButton').addEventListener('click', async function() {
@@ -68,7 +76,6 @@ document.getElementById('cancelDeleteButton').addEventListener('click', function
         const position = document.getElementById('newPosition').value;
         const errorMessage = document.getElementById('errorMessage');
 
-
         if (!validateInput(username) || !validateInput(firstName) || !validateInput(lastName)) {
             errorMessage.textContent = "Les champs ne doivent contenir que des lettres, des chiffres, des tirets et des espaces.";
             errorMessage.style.display = 'block';
@@ -77,7 +84,6 @@ document.getElementById('cancelDeleteButton').addEventListener('click', function
             errorMessage.style.display = 'none';
         }
         
-
 
         if (password !== passwordConfirm) {
             errorMessage.textContent = "Les mots de passe ne correspondent pas.";
@@ -142,8 +148,6 @@ document.getElementById('cancelDeleteButton').addEventListener('click', function
 
 
 
-
-
 async function loadUsers() {
     const token = localStorage.getItem('token');
     const response = await fetch('http://localhost:3000/api/users', {
@@ -194,7 +198,6 @@ function validateInput(input) {
     return regex.test(input);
 }
 
-
 function resetAddUserForm() {
     document.getElementById('newUsername').value = '';
     document.getElementById('newPassword').value = '';
@@ -206,6 +209,29 @@ function resetAddUserForm() {
     document.getElementById('newPhoneNumber').value = '';
     document.getElementById('errorMessage').textContent = '';
     document.getElementById('errorMessage').style.display = 'none';
+    document.getElementById('newPosition2').style.display = 'none';
+    document.getElementById('newPosition2').value = '';
+    document.getElementById('newPosition3').style.display = 'none';
+    document.getElementById('newPosition3').value = '';
+    document.getElementById('subPositionResponsable').style.display = 'none';
+    document.getElementById('subPositionAssistant').style.display = 'none';
+    document.getElementById('subPositionAgent').style.display = 'none';
+    document.getElementById('subPositionDirecteur').style.display = 'none';
+
+        // Masquer les labels supplémentaires
+        if (document.getElementById('labelPosition2')) {
+            document.getElementById('labelPosition2').style.display = 'none';
+        }
+        if (document.getElementById('labelPosition3')) {
+            document.getElementById('labelPosition3').style.display = 'none';
+        }
+
+    nextPositionNumber = 2;
+
+    // Réafficher le bouton pour ajouter un poste supplémentaire
+    document.getElementById('labelPosition1').innerText = 'Poste (Optionnel):';
+    document.getElementById('addPositionButton').style.display = 'block';
+    addPositionButton.style.gridRow = 6;
 }
 
 function showConfirmationModal() {
@@ -218,54 +244,130 @@ function showConfirmationModal() {
         console.error('Élément confirmationModal non trouvé');
     }
 }
-
 // Fonction pour vérifier et afficher la liste déroulante appropriée
-function checkPosition(value) {
-    var subPositionResponsable = document.getElementById('subPositionResponsable');
-    var subPositionDirecteur = document.getElementById('subPositionDirecteur');
-    var subPositionAgent = document.getElementById('subPositionAgent');
-    var subPositionAssistant = document.getElementById('subPositionAssistant');
+function checkPosition(value, positionId) {
+    var subPositionElements = {
+        'Responsable': subPositionResponsable,
+        'Directeur(trice)': subPositionDirecteur,
+        'Agent(e)': subPositionAgent,
+        'Assistant(e)': subPositionAssistant
+    };
 
-    // Cache toutes les sous-listes
-    subPositionResponsable.style.display = 'none';
-    subPositionDirecteur.style.display = 'none';
-    subPositionAgent.style.display = 'none';
-    subPositionAssistant.style.display = 'none';
+    Object.values(subPositionElements).forEach(element => {
+        element.style.display = 'none';
+    });
 
-    // Affiche la sous-liste appropriée en fonction de la valeur sélectionnée
-    if (value === 'Responsable') {
-        subPositionResponsable.style.display = 'block';
-    } else if (value === 'Directeur(trice)') {
-        subPositionDirecteur.style.display = 'block';
-    } else if (value === 'Agent(e)') {
-        subPositionAgent.style.display = 'block';
-    } else if (value === 'Assistant(e)') {
-        subPositionAssistant.style.display = 'block';
+    if (subPositionElements[value]) {
+        subPositionElements[value].style.display = 'block';
+        subPositionElements[value].setAttribute('data-active-position', positionId);
     }
 }
 
-// Gestionnaire d'événements pour la sélection de la position principale
-document.getElementById('newPosition').addEventListener('change', function() {
-    checkPosition(this.value);
+// Gestionnaire d'événements pour newPosition, newPosition2, et newPosition3
+['newPosition', 'newPosition2', 'newPosition3'].forEach(function(positionId) {
+    document.getElementById(positionId).addEventListener('change', function() {
+        checkPosition(this.value, positionId);
+    });
 });
 
 // Gestionnaire d'événements pour la sélection dans les listes de sous-positions
-document.getElementById('subPositionResponsable').addEventListener('change', function() {
-    updatePosition('Responsable', this);
-});
-document.getElementById('subPositionDirecteur').addEventListener('change', function() {
-    updatePosition('Directeur(trice)', this);
-});
-document.getElementById('subPositionAgent').addEventListener('change', function() {
-    updatePosition('Agent(e)', this);
-});
-document.getElementById('subPositionAssistant').addEventListener('change', function() {
-    updatePosition('Assistant(e)', this);
+['Responsable', 'Directeur', 'Agent', 'Assistant'].forEach(function(position) {
+    document.getElementById('subPosition' + position).addEventListener('change', function() {
+        var activePositionId = this.getAttribute('data-active-position'); // Récupère l'ID actif
+        var mainPosition = document.getElementById(activePositionId).value; // Récupère la valeur actuelle
+        var subPosition = this.value; // Récupère la sous-position sélectionnée
+
+        // Vérifie la position principale et ajuste pour l'écriture inclusive
+        switch (mainPosition) {
+            case "Responsable":
+                mainPositionInclusive = "Responsable";
+                break;
+            case "Directeur":
+                mainPositionInclusive = "Directeur(trice)";
+                break;
+            case "Agent":
+                mainPositionInclusive = "Agent(e)";
+                break;
+            case "Assistant":
+                mainPositionInclusive = "Assistant(e)";
+                break;
+            default:
+                mainPositionInclusive = mainPosition; // Conserve la position principale telle quelle si elle ne correspond à aucun cas
+        }
+
+        // Met à jour le champ newPosition avec l'écriture inclusive
+        document.getElementById(activePositionId).value = mainPositionInclusive + ' ' + subPosition; // Met à jour le bon champ
+        this.style.display = 'none'; // Masque la liste
+    });
 });
 
-// Fonction pour mettre à jour la position principale et masquer la sous-liste
-function updatePosition(mainPosition, subPositionElement) {
-    var newPosition = document.getElementById('newPosition');
-    newPosition.value = mainPosition + ' ' + subPositionElement.value; // Ajoute la sélection à la valeur actuelle
-    subPositionElement.style.display = 'none'; // Masque la liste déroulante
+var nextPositionNumber = 2;
+// ...
+
+// Fonction pour gérer l'ajout de postes supplémentaires
+
+function addAdditionalPosition() {
+    var buttonAddPosition = document.getElementById('addPositionButton');
+    var labelPosition1 = document.getElementById('labelPosition1'); // Assure-toi d'avoir un élément avec cet ID
+    var labelPosition2 = document.getElementById('labelPosition2'); // Assure-toi d'avoir un élément avec cet ID
+    var labelPosition3 = document.getElementById('labelPosition3'); // Assure-toi d'avoir un élément avec cet ID
+
+    return function() {
+        var newPositionElement = document.getElementById('newPosition' + nextPositionNumber);
+        if (newPositionElement) {
+            if (nextPositionNumber === 2) {
+                labelPosition1.textContent = 'Poste 1';
+                labelPosition2.style.display = 'block';
+                buttonAddPosition.style.gridRow = 7;
+            } else if (nextPositionNumber === 3) {
+                labelPosition3.style.display = 'block';
+                buttonAddPosition.style.gridRow = 8;
+            }
+            newPositionElement.style.display = 'block';
+            nextPositionNumber++;
+            if (nextPositionNumber > 3) {
+                buttonAddPosition.style.display = 'none';
+            }
+        }
+    };
 }
+// Fonction pour déplacer les sous-positions à la ligne appropriée
+function moveSubPositionsToLine(positionId) {
+    var gridRow;
+    switch (positionId) {
+        case 'newPosition':
+            gridRow = 6;
+            break;
+        case 'newPosition2':
+            gridRow = 7;
+            break;
+        case 'newPosition3':
+            gridRow = 8;
+            break;
+        default:
+            gridRow = 6;
+            break;
+    }
+
+    [subPositionResponsable, subPositionDirecteur, subPositionAgent, subPositionAssistant].forEach(function(element) {
+        element.style.gridRow = gridRow;
+    });
+}
+
+// Gestionnaire d'événements 'focus' pour chaque champ de texte de position
+['newPosition', 'newPosition2', 'newPosition3'].forEach(function(positionId) {
+    document.getElementById(positionId).addEventListener('focus', function() {
+        moveSubPositionsToLine(positionId);
+        // Assurez-vous de vérifier et d'afficher les sous-options appropriées
+        checkPosition(this.value, positionId);
+    });
+});
+
+// Initialiser la fonction d'ajout de postes supplémentaires
+var handleAddPosition = addAdditionalPosition();
+
+// Gestionnaire d'événements pour le bouton "Ajouter un poste supplémentaire"
+document.getElementById('addPositionButton').addEventListener('click', handleAddPosition);
+
+
+
