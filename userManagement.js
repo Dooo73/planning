@@ -348,10 +348,6 @@ function viewUser(userId) {
     // Ajouter ici la logique pour afficher les détails de l'utilisateur
 }
 
-function editUser(userId) {
-    console.log('Modifier l\'utilisateur', userId);
-    // Ajouter ici la logique pour modifier les informations de l'utilisateur
-}
 
 async function deleteUser(userId, username) {
     // Prépare et affiche la modale de confirmation
@@ -399,6 +395,15 @@ function resetAddUserForm() {
     document.getElementById('labelPosition1').innerText = 'Poste (Optionnel):';
     document.getElementById('addPositionButton').style.display = 'block';
     addPositionButton.style.gridRow = 6;
+
+    isEditingUser = false;
+    document.querySelector('#addUserModal h2').textContent = 'Nouvel Utilisateur';
+    document.querySelector('#addUserModal input[type="submit"]').value = 'Créer l\'Utilisateur';
+    document.getElementById('newPassword').style.display = 'block';
+    document.querySelector('label[for="password"]').style.display = 'block'; 
+    document.getElementById('newPasswordConfirm').style.display = 'block';
+    document.querySelector('label[for="passwordConfirm"]').style.display = 'block'; 
+
 }
 
 function showConfirmationModal() {
@@ -537,4 +542,71 @@ var handleAddPosition = addAdditionalPosition();
 document.getElementById('addPositionButton').addEventListener('click', handleAddPosition);
 
 
+
+
+let isEditingUser = false; // Variable d'état pour suivre le mode de la fenêtre modale
+
+async function editUser(userId) {
+    console.log('Modifier l\'utilisateur', userId);
+
+    // Récupère le token JWT stocké (par exemple, dans localStorage)
+    const token = localStorage.getItem('token');
+    if (!token) {
+        console.error('Aucun token JWT trouvé');
+        // Gérer l'absence de token, par exemple, rediriger vers la page de connexion
+        return;
+    }
+
+    // Récupérer les données de l'utilisateur depuis la base de données ou une API
+    const response = await fetch(`http://localhost:3000/api/users/${userId}`, {
+        method: 'GET',
+        headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+        }
+    });
+
+    if (!response.ok) {
+        console.error('Erreur lors de la récupération des données utilisateur');
+        return;
+    }
+
+    const userData = await response.json();
+    // Remplir le formulaire avec les données de l'utilisateur
+    document.getElementById('newUsername').value = userData.username || '';
+    document.getElementById('newPassword').value = ''; // Le mot de passe n'est généralement pas récupéré pour des raisons de sécurité
+    document.getElementById('newPasswordConfirm').value = ''; // Idem pour la confirmation
+    document.getElementById('newRole').value = userData.role || '';
+    document.getElementById('newFirstname').value = userData.firstName || '';
+    document.getElementById('newLastname').value = userData.lastName || '';
+    document.getElementById('newPhoneNumber').value = userData.phoneNumber || '';
+    document.getElementById('newPosition').value = userData.position || '';
+    document.getElementById('newPosition2').value = userData.position2 || '';
+    document.getElementById('newPosition3').value = userData.position3 || '';
+
+
+     // Mettre à jour le mode de la fenêtre modale
+     isEditingUser = true;
+     updateModalForEditing();
+
+
+    // Afficher la fenêtre modale pour la modification
+    document.getElementById('addUserModal').style.display = 'block';
+
+}
+
+function updateModalForEditing() {
+    // Modifier le titre de la fenêtre modale
+    document.querySelector('#addUserModal h2').textContent = 'Modifier l\'Utilisateur';
+
+    // Modifier le texte du bouton de soumission
+    document.querySelector('#addUserModal input[type="submit"]').value = 'Enregistrer les modifications';
+
+    // Masquer les champs de mot de passe
+    document.getElementById('newPassword').style.display = 'none';
+    document.querySelector('label[for="password"]').style.display = 'none'; // Modifié
+    document.getElementById('newPasswordConfirm').style.display = 'none';
+    document.querySelector('label[for="passwordConfirm"]').style.display = 'none'; // Modifié
+
+}
 

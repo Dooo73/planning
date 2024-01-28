@@ -1,5 +1,7 @@
+//userRoutes.js
+
 const express = require('express');
-const { createUser, loginUser, listUsers, deleteUser } = require('../controllers/userController');
+const { createUser, loginUser, listUsers, deleteUser, getUser } = require('../controllers/userController');
 const { verifyToken, verifyRole } = require('../middleware/verifyToken');
 const router = express.Router();
 
@@ -12,8 +14,10 @@ router.post('/users', verifyToken, createUser);
 // Route pour la connexion d'un utilisateur
 router.post('/login', loginUser);
 
-// Ajouter cette ligne dans UserRoutes.js
+// Route pour supprimer un utilisateur
 router.delete('/users/:id', verifyToken, verifyRole('SUPERVISEUR'), deleteUser);
 
+// Route pour récupérer un utilisateur spécifique
+router.get('/users/:id', verifyToken, verifyRole('SUPERVISEUR'), getUser);
 
 module.exports = router;

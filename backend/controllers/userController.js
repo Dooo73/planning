@@ -1,3 +1,5 @@
+//userController.js
+
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
 const { UserModel } = require('../models/sequelizeModels');
@@ -98,9 +100,28 @@ const deleteUser = async (req, res) => {
     }
 };
 
+// Fonction pour récupérer les détails d'un utilisateur
+const getUser = async (req, res) => {
+    try {
+        const userId = req.params.id;
+        console.log("getUser called with userId:", userId);
+        
+        const user = await UserModel.findByPk(userId);
+        if (!user) {
+            return res.status(404).json({ message: "Utilisateur non trouvé" });
+        }
+
+        res.status(200).json(user);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+
 module.exports = {
     createUser,
     loginUser,
     listUsers,
     deleteUser,
+    getUser,
 };
