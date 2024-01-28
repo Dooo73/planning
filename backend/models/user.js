@@ -34,6 +34,14 @@ module.exports = (sequelize, DataTypes) => {
     position: {
       type: DataTypes.STRING, // Ou ENUM si tu as une liste définie de postes
       allowNull: true
+    },
+    position2: {
+      type: DataTypes.STRING,
+      allowNull: true
+    },
+    position3: {
+      type: DataTypes.STRING,
+      allowNull: true
     }
   }, {
     tableName: 'users', // Force Sequelize à utiliser le nom de table 'users' au lieu de 'Users' ou 'User'

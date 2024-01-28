@@ -49,51 +49,57 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 
     // Fonction pour afficher la fenêtre modale d'écriture inclusive
-    function showInclusiveWritingModal(position) {
-        // Extraire le terme inclusif de la position
-        const inclusiveTerm = extractInclusiveTerm(position);
-        if (!inclusiveTerm) return; // Sort si aucun terme inclusif n'est trouvé
-
-        const genderOptions = genderOptionsMap[inclusiveTerm];
-        if (!genderOptions) return; // Sort si aucun match n'est trouvé dans la carte des options de genre
-
-        // Récupère l'élément où insérer les options
-        const positionOptions = document.getElementById('positionOptions');
-        positionOptions.innerHTML = ''; // Efface les options précédentes
-
-        // Crée les boutons pour les versions masculine et féminine
-        const masculineOption = document.createElement('button');
-        masculineOption.textContent = genderOptions.masculine;
-        masculineOption.addEventListener('click', () => chooseGender(inclusiveTerm, genderOptions.masculine));
-
-        const feminineOption = document.createElement('button');
-        feminineOption.textContent = genderOptions.feminine;
-        feminineOption.addEventListener('click', () => chooseGender(inclusiveTerm, genderOptions.feminine));
-
-        positionOptions.appendChild(masculineOption);
-        positionOptions.appendChild(feminineOption);
-
-        document.getElementById('inclusiveWritingModal').style.display = 'block';
-    }
-
-
-
-
-    // Fonction pour choisir le genre et mettre à jour le champ de position
-        function chooseGender(originalPosition, newPositionValue) {
-            ['newPosition', 'newPosition2', 'newPosition3'].forEach(function(positionId) {
-                let positionField = document.getElementById(positionId);
-                if (positionField.value.includes(originalPosition)) {
-                    // Remplacer uniquement le terme inclusif tout en conservant le reste de la chaîne
-                    positionField.value = positionField.value.replace(originalPosition, newPositionValue);
-                }
+        function showInclusiveWritingModal(position) {
+            return new Promise((resolve, reject) => {
+                // Extraire le terme inclusif de la position
+                const inclusiveTerm = extractInclusiveTerm(position);
+                if (!inclusiveTerm) return reject('Aucun terme inclusif trouvé');
+        
+                const genderOptions = genderOptionsMap[inclusiveTerm];
+                if (!genderOptions) return reject('Aucune option de genre trouvée');
+        
+                // Récupère l'élément où insérer les options
+                const positionOptions = document.getElementById('positionOptions');
+                positionOptions.innerHTML = ''; // Efface les options précédentes
+        
+                // Crée les boutons pour les versions masculine et féminine
+                const masculineOption = document.createElement('button');
+                masculineOption.textContent = genderOptions.masculine;
+                masculineOption.addEventListener('click', () => {
+                    chooseGender(inclusiveTerm, genderOptions.masculine);
+                    resolve();
+                });
+        
+                const feminineOption = document.createElement('button');
+                feminineOption.textContent = genderOptions.feminine;
+                feminineOption.addEventListener('click', () => {
+                    chooseGender(inclusiveTerm, genderOptions.feminine);
+                    resolve();
+                });
+        
+                positionOptions.appendChild(masculineOption);
+                positionOptions.appendChild(feminineOption);
+        
+                document.getElementById('inclusiveWritingModal').style.display = 'block';
             });
-
-            document.getElementById('inclusiveWritingModal').style.display = 'none';
-            
-            // Appeler directement submitUserForm
-            submitUserForm();
         }
+        
+
+
+
+
+        // Fonction pour choisir le genre et mettre à jour le champ de position
+            function chooseGender(originalPosition, newPositionValue) {
+                ['newPosition', 'newPosition2', 'newPosition3'].forEach(function(positionId) {
+                    let positionField = document.getElementById(positionId);
+                    if (positionField.value.includes(originalPosition)) {
+                        positionField.value = positionField.value.replace(originalPosition, newPositionValue);
+                    }
+                });
+            
+                document.getElementById('inclusiveWritingModal').style.display = 'none';
+            }
+            
 
 
 
@@ -221,27 +227,29 @@ document.getElementById('cancelDeleteButton').addEventListener('click', function
 document.getElementById('addUserForm').addEventListener('submit', async function(e) {
     e.preventDefault();
 
-    // Vérifier les positions pour l'écriture inclusive
     const positions = [
         document.getElementById('newPosition').value, 
         document.getElementById('newPosition2').value, 
         document.getElementById('newPosition3').value
     ];
 
-    let needsGenderSelection = false;
     for (const position of positions) {
         if (hasInclusiveWriting(position)) {
-            showInclusiveWritingModal(position); 
-            needsGenderSelection = true;
-            break; // Sortir de la boucle si un terme inclusif est trouvé
+            try {
+                await showInclusiveWritingModal(position);
+            } catch (error) {
+                console.error('Error in inclusive writing modal:', error);
+                // Gérer l'erreur si nécessaire
+                return; // Arrêter le traitement si une erreur se produit
+            }
         }
     }
 
-    // Si aucun terme inclusif n'est trouvé, et que le formulaire est valide, soumettre le formulaire
-    if (!needsGenderSelection && validateUserForm()) {
-        submitUserForm();
+    if (validateUserForm()) {
+        await submitUserForm();
     }
 });
+
 
 
     document.querySelector('.close').addEventListener('click', function() {

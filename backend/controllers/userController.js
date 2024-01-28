@@ -50,7 +50,7 @@ const listUsers = async (req, res) => {
 // Fonction pour créer un nouvel utilisateur
 const createUser = async (req, res) => {
     try {
-        const { username, password, role, firstName, lastName, phoneNumber, status, position } = req.body;
+        const { username, password, role, firstName, lastName, phoneNumber, status, position, position2, position3 } = req.body;
 
         // Vérifier si l'utilisateur existe déjà
         const existingUser = await UserModel.findOne({ where: { username } });
@@ -70,7 +70,9 @@ const createUser = async (req, res) => {
             lastName,
             phoneNumber,
             status: status || 'ACTIF',
-            position
+            position,
+            position2,
+            position3
         });
 
         // Envoie une réponse de succès
