@@ -113,6 +113,9 @@ document.addEventListener('DOMContentLoaded', async () => {
             const lastName = document.getElementById('newLastname').value.trim();
             const phoneNumber = document.getElementById('newPhoneNumber').value.trim();
             const position = document.getElementById('newPosition').value;
+            const position2 = document.getElementById('newPosition2').value;
+            const position3 = document.getElementById('newPosition3').value;
+
             const errorMessage = document.getElementById('errorMessage');
 
             if (!validateInput(username) || !validateInput(firstName) || !validateInput(lastName)) {
@@ -140,6 +143,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             const lastName = document.getElementById('newLastname').value.trim();
             const phoneNumber = document.getElementById('newPhoneNumber').value.trim();
             const position = document.getElementById('newPosition').value;
+            const position2 = document.getElementById('newPosition2').value;
+            const position3 = document.getElementById('newPosition3').value;
             const errorMessage = document.getElementById('errorMessage');
 
             const token = localStorage.getItem('token');
@@ -150,7 +155,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                         'Authorization': `Bearer ${token}`,
                         'Content-Type': 'application/json'
                     },
-                    body: JSON.stringify({ username, password, role, firstName, lastName, position, phoneNumber })
+                    body: JSON.stringify({ username, password, role, firstName, lastName, position, phoneNumber, position2, position3 })
                 });
 
                 if (response.ok) {

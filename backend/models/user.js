@@ -32,7 +32,7 @@ module.exports = (sequelize, DataTypes) => {
       defaultValue: 'ACTIF'
     },
     position: {
-      type: DataTypes.STRING, // Ou ENUM si tu as une liste définie de postes
+      type: DataTypes.STRING, 
       allowNull: true
     },
     position2: {
