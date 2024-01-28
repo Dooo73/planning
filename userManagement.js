@@ -51,7 +51,35 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Fonction pour afficher la fenêtre modale d'écriture inclusive
         function showInclusiveWritingModal(position) {
             return new Promise((resolve, reject) => {
-                // Extraire le terme inclusif de la position
+
+                    // Attache le gestionnaire d'événements au bouton "Ignorer"
+                    const ignoreButton = document.getElementById('ignoreInclusiveWriting');
+                    ignoreButton.onclick = () => {
+                        document.getElementById('inclusiveWritingModal').style.display = 'none';
+                        resolve(); // Résout la promesse sans apporter de modification
+                    };
+
+
+
+                      // Récupérer le prénom et le nom de l'utilisateur
+                        const firstName = document.getElementById('newFirstname').value.trim();
+                        const lastName = document.getElementById('newLastname').value.trim();
+
+                        // Construire le message avec prénom et nom en gras
+                        const message = `Choisir un genre pour le poste de <strong>${firstName} ${lastName}</strong>`;
+
+                        // Mettre à jour le message dans la fenêtre modale
+                        const userMessageElement = document.getElementById('userMessage');
+                        if (!userMessageElement) {
+                            console.error('Élément userMessage introuvable');
+                            reject('Élément userMessage introuvable');
+                            return;
+                        }
+                        userMessageElement.innerHTML = message;
+
+
+
+                    // Extraire le terme inclusif de la position
                 const inclusiveTerm = extractInclusiveTerm(position);
                 if (!inclusiveTerm) return reject('Aucun terme inclusif trouvé');
         
@@ -65,6 +93,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 // Crée les boutons pour les versions masculine et féminine
                 const masculineOption = document.createElement('button');
                 masculineOption.textContent = genderOptions.masculine;
+                masculineOption.classList.add('masculine-button'); //
                 masculineOption.addEventListener('click', () => {
                     chooseGender(inclusiveTerm, genderOptions.masculine);
                     resolve();
@@ -72,6 +101,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         
                 const feminineOption = document.createElement('button');
                 feminineOption.textContent = genderOptions.feminine;
+                feminineOption.classList.add('feminine-button');
                 feminineOption.addEventListener('click', () => {
                     chooseGender(inclusiveTerm, genderOptions.feminine);
                     resolve();

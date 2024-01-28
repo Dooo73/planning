@@ -436,7 +436,48 @@ button[type="submit"]:hover {
     grid-row: 4; /* Sixième ligne */
 }
 
+.masculine-button {
+    background-color: #008CBA;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin-right: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
 
+.feminine-button {
+    background-color: #008CBA;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin-left: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.feminine-button:hover,
+.masculine-button:hover {
+    background-color: #007ba7;
+}
+
+#ignoreInclusiveWriting {
+    
+    background-color: #00244a;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin-top: 18px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#ignoreInclusiveWriting:hover {
+    background-color: #003a77; 
+}
 
 
 /* style spécifique pour planning */
