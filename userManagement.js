@@ -7,7 +7,96 @@ document.addEventListener('DOMContentLoaded', async () => {
     var subPositionAgent = document.getElementById('subPositionAgent');
     var subPositionAssistant = document.getElementById('subPositionAssistant');
 
+    const genderOptionsMap = {
+        'Agent(e)': { masculine: 'Agent', feminine: 'Agente' },
+        'Assistant(e)': { masculine: 'Assistant', feminine: 'Assistante' },
+        'Chauffeur(euse)': { masculine: 'Chauffeur', feminine: 'Chauffeuse' },
+        'Chauffeur(euse) porteur(se)': { masculine: 'Chauffeur porteur', feminine: 'Chauffeuse porteuse' },
+        'Conducteur(trice) de four': { masculine: 'Conducteur de four', feminine: 'Conductrice de four' },
+        'Conseiller(ère) funéraire': { masculine: 'Conseiller funéraire', feminine: 'Conseillère funéraire' },
+        'Directeur(trice)': { masculine: 'Directeur', feminine: 'Directrice' },
+        'Graveur(euse)': { masculine: 'Graveur', feminine: 'Graveuse' },
+        'Maître(sse) de cérémonie': { masculine: 'Maître de cérémonie', feminine: 'Maîtresse de cérémonie' },
+        'Marbrier(ère)': { masculine: 'Marbrier', feminine: 'Marbrière' },
+        'Planificateur(trice)': { masculine: 'Planificateur', feminine: 'Planificatrice' },
+        'Thanatopracteur(trice)': { masculine: 'Thanatopracteur', feminine: 'Thanatopractrice' }
+    };
     
+
+
+    const inclusivePositions = [
+        'Agent(e)', 'Assistant(e)', 'Chauffeur(euse)', 'Chauffeur(euse) porteur(se)',
+        'Conducteur(trice) de four', 'Conseiller(ère) funéraire', 'Directeur(trice)',
+        'Graveur(euse)', 'Maître(sse) de cérémonie', 'Marbrier(ère)',
+        'Planificateur(trice)', 'Thanatopracteur(trice)'
+    ];
+
+        // Fonction pour vérifier si un poste contient de l'écriture inclusive
+        function hasInclusiveWriting(position) {
+            return inclusivePositions.some(inclusivePosition => position.includes(inclusivePosition));
+        }
+
+        // Fonction pour extraire le terme inclusif de la position
+        function extractInclusiveTerm(position) {
+            for (const inclusivePosition of inclusivePositions) {
+                if (position.includes(inclusivePosition)) {
+                    return inclusivePosition;
+                }
+            }
+            return null;
+        }
+
+
+
+    // Fonction pour afficher la fenêtre modale d'écriture inclusive
+    function showInclusiveWritingModal(position) {
+        // Extraire le terme inclusif de la position
+        const inclusiveTerm = extractInclusiveTerm(position);
+        if (!inclusiveTerm) return; // Sort si aucun terme inclusif n'est trouvé
+
+        const genderOptions = genderOptionsMap[inclusiveTerm];
+        if (!genderOptions) return; // Sort si aucun match n'est trouvé dans la carte des options de genre
+
+        // Récupère l'élément où insérer les options
+        const positionOptions = document.getElementById('positionOptions');
+        positionOptions.innerHTML = ''; // Efface les options précédentes
+
+        // Crée les boutons pour les versions masculine et féminine
+        const masculineOption = document.createElement('button');
+        masculineOption.textContent = genderOptions.masculine;
+        masculineOption.addEventListener('click', () => chooseGender(inclusiveTerm, genderOptions.masculine));
+
+        const feminineOption = document.createElement('button');
+        feminineOption.textContent = genderOptions.feminine;
+        feminineOption.addEventListener('click', () => chooseGender(inclusiveTerm, genderOptions.feminine));
+
+        positionOptions.appendChild(masculineOption);
+        positionOptions.appendChild(feminineOption);
+
+        document.getElementById('inclusiveWritingModal').style.display = 'block';
+    }
+
+
+
+
+    // Fonction pour choisir le genre et mettre à jour le champ de position
+        function chooseGender(originalPosition, newPositionValue) {
+            ['newPosition', 'newPosition2', 'newPosition3'].forEach(function(positionId) {
+                if (document.getElementById(positionId).value.includes(originalPosition)) {
+                    document.getElementById(positionId).value = newPositionValue;
+                }
+            });
+
+            document.getElementById('inclusiveWritingModal').style.display = 'none';
+            
+            // Déclenche une nouvelle soumission du formulaire
+            document.getElementById('addUserForm').dispatchEvent(new Event('submit'));
+        }
+
+
+
+
+
 
     document.getElementById('addUserButton').addEventListener('click', function() {
         resetAddUserForm();
@@ -92,6 +181,20 @@ document.getElementById('cancelDeleteButton').addEventListener('click', function
         } else {
             errorMessage.style.display = 'none';
         }
+
+            // Vérifier les positions pour l'écriture inclusive
+            const positions = [document.getElementById('newPosition').value, 
+            document.getElementById('newPosition2').value, 
+            document.getElementById('newPosition3').value];
+
+            for (const position of positions) {
+            if (hasInclusiveWriting(position)) {
+            e.preventDefault(); // Empêcher l'envoi du formulaire
+            showInclusiveWritingModal(position); // Afficher la fenêtre modale
+            return; // Sortir de la fonction
+            }
+            }
+
 
         const token = localStorage.getItem('token');
         try {
