@@ -82,20 +82,86 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Fonction pour choisir le genre et mettre à jour le champ de position
         function chooseGender(originalPosition, newPositionValue) {
             ['newPosition', 'newPosition2', 'newPosition3'].forEach(function(positionId) {
-                if (document.getElementById(positionId).value.includes(originalPosition)) {
-                    document.getElementById(positionId).value = newPositionValue;
+                let positionField = document.getElementById(positionId);
+                if (positionField.value.includes(originalPosition)) {
+                    // Remplacer uniquement le terme inclusif tout en conservant le reste de la chaîne
+                    positionField.value = positionField.value.replace(originalPosition, newPositionValue);
                 }
             });
 
             document.getElementById('inclusiveWritingModal').style.display = 'none';
             
-            // Déclenche une nouvelle soumission du formulaire
-            document.getElementById('addUserForm').dispatchEvent(new Event('submit'));
+            // Appeler directement submitUserForm
+            submitUserForm();
         }
 
 
 
+        // Nouvelle fonction pour valider le formulaire
+        function validateUserForm() {
+            const username = document.getElementById('newUsername').value.trim();
+            const password = document.getElementById('newPassword').value;
+            const passwordConfirm = document.getElementById('newPasswordConfirm').value;
+            const role = document.getElementById('newRole').value;
+            const firstName = document.getElementById('newFirstname').value.trim();
+            const lastName = document.getElementById('newLastname').value.trim();
+            const phoneNumber = document.getElementById('newPhoneNumber').value.trim();
+            const position = document.getElementById('newPosition').value;
+            const errorMessage = document.getElementById('errorMessage');
 
+            if (!validateInput(username) || !validateInput(firstName) || !validateInput(lastName)) {
+                errorMessage.textContent = "Les champs ne doivent contenir que des lettres, des chiffres, des tirets et des espaces.";
+                errorMessage.style.display = 'block';
+                return false;
+            }
+
+            if (password !== passwordConfirm) {
+                errorMessage.textContent = "Les mots de passe ne correspondent pas.";
+                errorMessage.style.display = 'block';
+                return false;
+            }
+
+            return true;
+        }
+
+        // Nouvelle fonction pour soumettre le formulaire
+        async function submitUserForm() {
+            const username = document.getElementById('newUsername').value.trim();
+            const password = document.getElementById('newPassword').value;
+            const passwordConfirm = document.getElementById('newPasswordConfirm').value;
+            const role = document.getElementById('newRole').value;
+            const firstName = document.getElementById('newFirstname').value.trim();
+            const lastName = document.getElementById('newLastname').value.trim();
+            const phoneNumber = document.getElementById('newPhoneNumber').value.trim();
+            const position = document.getElementById('newPosition').value;
+            const errorMessage = document.getElementById('errorMessage');
+
+            const token = localStorage.getItem('token');
+            try {
+                const response = await fetch('http://localhost:3000/api/users', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, password, role, firstName, lastName, position, phoneNumber })
+                });
+
+                if (response.ok) {
+                    await loadUsers();
+                    document.getElementById('addUserModal').style.display = 'none';
+                    showConfirmationModal();
+                } else {
+                    const errorResponse = await response.json();
+                    errorMessage.textContent = errorResponse.error || 'Une erreur s\'est produite';
+                    errorMessage.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Erreur lors de l\'ajout de l\'utilisateur:', error);
+                errorMessage.textContent = 'Une erreur s\'est produite lors de la connexion au serveur.';
+                errorMessage.style.display = 'block';
+            }
+        }
 
 
     document.getElementById('addUserButton').addEventListener('click', function() {
@@ -152,76 +218,31 @@ document.getElementById('cancelDeleteButton').addEventListener('click', function
     document.getElementById('deleteConfirmationModal').style.display = 'none';
 });
 
-    document.getElementById('addUserForm').addEventListener('submit', async function(e) {
-        e.preventDefault();
+document.getElementById('addUserForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
 
-        const username = document.getElementById('newUsername').value.trim();
-        const password = document.getElementById('newPassword').value;
-        const passwordConfirm = document.getElementById('newPasswordConfirm').value;
-        const role = document.getElementById('newRole').value;
-        const firstName = document.getElementById('newFirstname').value.trim();
-        const lastName = document.getElementById('newLastname').value.trim();
-        const phoneNumber = document.getElementById('newPhoneNumber').value.trim();
-        const position = document.getElementById('newPosition').value;
-        const errorMessage = document.getElementById('errorMessage');
+    // Vérifier les positions pour l'écriture inclusive
+    const positions = [
+        document.getElementById('newPosition').value, 
+        document.getElementById('newPosition2').value, 
+        document.getElementById('newPosition3').value
+    ];
 
-        if (!validateInput(username) || !validateInput(firstName) || !validateInput(lastName)) {
-            errorMessage.textContent = "Les champs ne doivent contenir que des lettres, des chiffres, des tirets et des espaces.";
-            errorMessage.style.display = 'block';
-            return;
-        } else {
-            errorMessage.style.display = 'none';
+    let needsGenderSelection = false;
+    for (const position of positions) {
+        if (hasInclusiveWriting(position)) {
+            showInclusiveWritingModal(position); 
+            needsGenderSelection = true;
+            break; // Sortir de la boucle si un terme inclusif est trouvé
         }
-        
+    }
 
-        if (password !== passwordConfirm) {
-            errorMessage.textContent = "Les mots de passe ne correspondent pas.";
-            errorMessage.style.display = 'block';
-            return;
-        } else {
-            errorMessage.style.display = 'none';
-        }
+    // Si aucun terme inclusif n'est trouvé, et que le formulaire est valide, soumettre le formulaire
+    if (!needsGenderSelection && validateUserForm()) {
+        submitUserForm();
+    }
+});
 
-            // Vérifier les positions pour l'écriture inclusive
-            const positions = [document.getElementById('newPosition').value, 
-            document.getElementById('newPosition2').value, 
-            document.getElementById('newPosition3').value];
-
-            for (const position of positions) {
-            if (hasInclusiveWriting(position)) {
-            e.preventDefault(); // Empêcher l'envoi du formulaire
-            showInclusiveWritingModal(position); // Afficher la fenêtre modale
-            return; // Sortir de la fonction
-            }
-            }
-
-
-        const token = localStorage.getItem('token');
-        try {
-            const response = await fetch('http://localhost:3000/api/users', {
-                method: 'POST',
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ username, password, role, firstName, lastName, position, phoneNumber })
-            });
-            if (response.ok) {
-                await loadUsers();
-                
-                document.getElementById('addUserModal').style.display = 'none';
-                showConfirmationModal();
-            } else {
-                const errorResponse = await response.json();
-                errorMessage.textContent = errorResponse.error || 'Une erreur s\'est produite';
-                errorMessage.style.display = 'block';
-            }
-        } catch (error) {
-            console.error('Erreur lors de l\'ajout de l\'utilisateur:', error);
-            errorMessage.textContent = 'Une erreur s\'est produite lors de la connexion au serveur.';
-            errorMessage.style.display = 'block';
-        }
-    });
 
     document.querySelector('.close').addEventListener('click', function() {
         
