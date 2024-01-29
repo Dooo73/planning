@@ -1,6 +1,17 @@
 document.addEventListener('DOMContentLoaded', async () => {
     await loadUsers();
 
+    // Ajouter des écouteurs d'événements pour chaque champ du formulaire, active le bouton modifier l'utilisateur
+    document.querySelectorAll('#addUserForm input, #addUserForm select').forEach(element => {
+        element.addEventListener('change', () => {
+            document.querySelector('#addUserModal input[type="submit"]').disabled = false;
+        });
+        element.addEventListener('input', () => {
+            document.querySelector('#addUserModal input[type="submit"]').disabled = false;
+        });
+    });
+
+
     // Initialisation des éléments de sous-position
     var subPositionResponsable = document.getElementById('subPositionResponsable');
     var subPositionDirecteur = document.getElementById('subPositionDirecteur');
@@ -332,7 +343,7 @@ async function loadUsers() {
             <div class="user-item">
                 <span>${user.firstName} ${user.lastName} - ${user.role} - ${user.username}</span>
                 <div class="user-actions">
-                    <button class="button-voir" onclick="viewUser(${user.id})">Voir</button>
+                    <span class="user-status" style="color: ${user.status === 'ACTIF' ? 'green' : 'red'};">${user.status}</span>                    <button class="button-voir" onclick="viewUser(${user.id})">Voir</button>
                     <button class="button-modifier" onclick="editUser(${user.id})">Modifier</button>
                     <button class="button-supprimer" onclick="deleteUser(${user.id}, '${user.firstName} ${user.lastName}')">Supprimer</button>
                 </div>
@@ -381,6 +392,10 @@ function resetAddUserForm() {
     document.getElementById('subPositionAgent').style.display = 'none';
     document.getElementById('subPositionDirecteur').style.display = 'none';
 
+
+        // Masquer les boutons radio pour le statut
+        document.getElementById('userStatusContainer').style.display = 'none';
+        
         // Masquer les labels supplémentaires
         if (document.getElementById('labelPosition2')) {
             document.getElementById('labelPosition2').style.display = 'none';
@@ -584,6 +599,48 @@ async function editUser(userId) {
     document.getElementById('newPosition2').value = userData.position2 || '';
     document.getElementById('newPosition3').value = userData.position3 || '';
 
+    // Désactiver le bouton de soumission
+    document.querySelector('#addUserModal input[type="submit"]').disabled = true;
+
+    // Afficher les boutons radio pour le statut et sélectionner la valeur appropriée
+    document.getElementById('userStatusContainer').style.display = 'flex';
+    if (userData.status === 'ACTIF') {
+        document.getElementById('statusActive').checked = true;
+    } else if (userData.status === 'INACTIF') {
+        document.getElementById('statusInactive').checked = true;
+    }
+
+
+     // Gérer les postes supplémentaires
+     if (userData.position2) {
+        document.getElementById('newPosition2').value = userData.position2;
+        document.getElementById('newPosition2').style.display = 'block';
+        document.getElementById('labelPosition2').style.display = 'block'; // Assurez-vous que cet élément existe
+    }
+
+    if (userData.position3) {
+        document.getElementById('newPosition3').value = userData.position3;
+        document.getElementById('newPosition3').style.display = 'block';
+        document.getElementById('labelPosition3').style.display = 'block'; // Assurez-vous que cet élément existe
+    }
+
+         // Gérer l'affichage du bouton pour ajouter des postes supplémentaires
+    if (document.getElementById('newPosition3').style.display === 'block') {
+        // Masquer le bouton si newPosition3 est affiché
+        document.getElementById('addPositionButton').style.display = 'none';
+        labelPosition1.textContent = 'Poste 1';
+    } else {
+        // Afficher le bouton et ajuster sa position
+        document.getElementById('addPositionButton').style.display = 'block';
+        let buttonRow = 6; // Ligne de base pour le bouton
+
+        if (document.getElementById('newPosition2').style.display === 'block') {
+            buttonRow = 7;
+            labelPosition1.textContent = 'Poste 1';
+        }
+
+        document.getElementById('addPositionButton').style.gridRow = buttonRow;
+    }
 
      // Mettre à jour le mode de la fenêtre modale
      isEditingUser = true;

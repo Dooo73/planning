@@ -119,9 +119,12 @@ button[type="submit"]:hover {
 
 /* Style pour les checkbox dans la liste des utilisateurs */
 .user-item .user-actions input[type="checkbox"] {
-    transform: scale(1.9); /* Augmente la taille */
+    transform: scale(2.2); /* Augmente la taille */
     cursor: not-allowed; /* Change le curseur pour indiquer que la checkbox est inutilisable */
+    margin-top: 15px;
 }
+
+
 
 
 
@@ -372,6 +375,15 @@ button[type="submit"]:hover {
     background-color: #0056b3; /* Couleur de fond plus foncée au survol */
 }
 
+/* Style lorsque le bouton est désactivé */
+#addUserModal input[type="submit"]:disabled {
+    background-color: grey;
+    color: darkgray;
+    cursor: not-allowed;
+}
+
+
+
 /* Si tu veux centrer le bouton horizontalement entre la deuxième et la troisième colonne, utilise ceci : */
 .modal-content form input[type="submit"] {
     justify-self: center; /* Centre le bouton horizontalement dans la cellule */
@@ -493,6 +505,66 @@ button[type="submit"]:hover {
 #newRole:hover {
     background-color: #e6e6e6;
 }
+
+
+/* Style pour la container des boutons radio */
+#userStatusContainer {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Ajuste cette valeur si nécessaire */
+}
+
+
+#userStatusOptions {
+    display: flex;
+    align-items: center;
+    gap: 5px; /* Ajuste cette valeur si nécessaire */
+}
+
+/* Style pour les labels des boutons radio */
+#userStatusOptions label {
+    margin-right: 20px;
+    padding: 5px 10px;
+    background-color: #f0f0f0;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+/* Style pour les boutons radio cachés */
+#userStatusOptions input[type="radio"] {
+    display: none;
+}
+
+/* Style lorsque le bouton radio est sélectionné */
+#userStatusOptions input[type="radio"]:checked + label {
+    background-color: #007bff;
+    color: white;
+}
+
+/* Style pour le hover sur les labels */
+#userStatusOptions label:hover {
+    background-color: #e0e0e0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /* style spécifique pour planning */
