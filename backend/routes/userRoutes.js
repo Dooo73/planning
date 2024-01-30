@@ -1,7 +1,7 @@
 //userRoutes.js
 
 const express = require('express');
-const { createUser, loginUser, listUsers, deleteUser, getUser } = require('../controllers/userController');
+const { createUser, loginUser, listUsers, deleteUser, getUser, updateUser } = require('../controllers/userController');
 const { verifyToken, verifyRole } = require('../middleware/verifyToken');
 const router = express.Router();
 
@@ -19,5 +19,9 @@ router.delete('/users/:id', verifyToken, verifyRole('SUPERVISEUR'), deleteUser);
 
 // Route pour récupérer un utilisateur spécifique
 router.get('/users/:id', verifyToken, verifyRole('SUPERVISEUR'), getUser);
+
+// Route pour mettre à jour un utilisateur
+router.put('/users/:id', verifyToken, verifyRole('SUPERVISEUR'), updateUser);
+
 
 module.exports = router;

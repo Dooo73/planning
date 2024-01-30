@@ -117,6 +117,40 @@ const getUser = async (req, res) => {
     }
 };
 
+// Fonction pour mettre à jour un utilisateur
+const updateUser = async (req, res) => {
+    try {
+        const userId = req.params.id;
+        const { username, role, firstName, lastName, phoneNumber, status, position, position2, position3 } = req.body;
+
+        // Trouver l'utilisateur par son ID
+        const userToUpdate = await UserModel.findByPk(userId);
+        if (!userToUpdate) {
+            return res.status(404).json({ message: "Utilisateur non trouvé" });
+        }
+
+        // Mettre à jour les informations de l'utilisateur
+        userToUpdate.username = username;
+        userToUpdate.role = role;
+        userToUpdate.firstName = firstName;
+        userToUpdate.lastName = lastName;
+        userToUpdate.phoneNumber = phoneNumber;
+        userToUpdate.status = status;
+        userToUpdate.position = position;
+        userToUpdate.position2 = position2;
+        userToUpdate.position3 = position3;
+
+        // Enregistrer les modifications
+        await userToUpdate.save();
+
+        // Envoie une réponse de succès
+        res.status(200).json({ message: "Utilisateur mis à jour avec succès", user: userToUpdate });
+    } catch (error) {
+        // Envoie une réponse d'erreur
+        res.status(500).json({ error: error.message });
+    }
+};
+
 
 module.exports = {
     createUser,
@@ -124,4 +158,5 @@ module.exports = {
     listUsers,
     deleteUser,
     getUser,
+    updateUser,
 };

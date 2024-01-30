@@ -4,13 +4,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Ajouter des écouteurs d'événements pour chaque champ du formulaire, active le bouton modifier l'utilisateur
     document.querySelectorAll('#addUserForm input, #addUserForm select').forEach(element => {
         element.addEventListener('change', () => {
-            document.querySelector('#addUserModal input[type="submit"]').disabled = false;
+            // Si on est en mode édition, active le bouton "Enregistrer les modifications"
+            if (isEditingUser) {
+                document.getElementById('saveChangesButton').disabled = false;
+            }
         });
         element.addEventListener('input', () => {
-            document.querySelector('#addUserModal input[type="submit"]').disabled = false;
+            // Même chose pour l'événement 'input'
+            if (isEditingUser) {
+                document.getElementById('saveChangesButton').disabled = false;
+            }
         });
     });
-
 
     // Initialisation des éléments de sous-position
     var subPositionResponsable = document.getElementById('subPositionResponsable');
@@ -395,6 +400,10 @@ function resetAddUserForm() {
 
         // Masquer les boutons radio pour le statut
         document.getElementById('userStatusContainer').style.display = 'none';
+
+        document.getElementById('createUserButton').style.display = 'block';
+        document.getElementById('saveChangesButton').style.display = 'none';
+       
         
         // Masquer les labels supplémentaires
         if (document.getElementById('labelPosition2')) {
@@ -413,11 +422,11 @@ function resetAddUserForm() {
 
     isEditingUser = false;
     document.querySelector('#addUserModal h2').textContent = 'Nouvel Utilisateur';
-    document.querySelector('#addUserModal input[type="submit"]').value = 'Créer l\'Utilisateur';
     document.getElementById('newPassword').style.display = 'block';
     document.querySelector('label[for="password"]').style.display = 'block'; 
     document.getElementById('newPasswordConfirm').style.display = 'block';
     document.querySelector('label[for="passwordConfirm"]').style.display = 'block'; 
+
 
 }
 
@@ -560,9 +569,11 @@ document.getElementById('addPositionButton').addEventListener('click', handleAdd
 
 
 let isEditingUser = false; // Variable d'état pour suivre le mode de la fenêtre modale
+let currentUserEditingId = null; // Variable globale pour stocker l'ID de l'utilisateur
 
 async function editUser(userId) {
     console.log('Modifier l\'utilisateur', userId);
+    currentUserEditingId = userId; // Stocke l'ID de l'utilisateur
 
     // Récupère le token JWT stocké (par exemple, dans localStorage)
     const token = localStorage.getItem('token');
@@ -599,8 +610,7 @@ async function editUser(userId) {
     document.getElementById('newPosition2').value = userData.position2 || '';
     document.getElementById('newPosition3').value = userData.position3 || '';
 
-    // Désactiver le bouton de soumission
-    document.querySelector('#addUserModal input[type="submit"]').disabled = true;
+
 
     // Afficher les boutons radio pour le statut et sélectionner la valeur appropriée
     document.getElementById('userStatusContainer').style.display = 'flex';
@@ -610,6 +620,11 @@ async function editUser(userId) {
         document.getElementById('statusInactive').checked = true;
     }
 
+
+    document.getElementById('saveChangesButton').disabled = true;
+    document.getElementById('createUserButton').style.display = 'none';
+    document.getElementById('saveChangesButton').style.display = 'block';
+   
 
      // Gérer les postes supplémentaires
      if (userData.position2) {
@@ -656,14 +671,67 @@ function updateModalForEditing() {
     // Modifier le titre de la fenêtre modale
     document.querySelector('#addUserModal h2').textContent = 'Modifier l\'Utilisateur';
 
-    // Modifier le texte du bouton de soumission
-    document.querySelector('#addUserModal input[type="submit"]').value = 'Enregistrer les modifications';
-
     // Masquer les champs de mot de passe
     document.getElementById('newPassword').style.display = 'none';
     document.querySelector('label[for="password"]').style.display = 'none'; // Modifié
     document.getElementById('newPasswordConfirm').style.display = 'none';
     document.querySelector('label[for="passwordConfirm"]').style.display = 'none'; // Modifié
 
+}
+
+document.getElementById('saveChangesButton').addEventListener('click', function() {
+    updateUserForm();
+});
+
+
+async function updateUserForm() {
+    if (!currentUserEditingId) {
+        console.error('Aucun ID utilisateur défini pour la mise à jour');
+        return;
+    }
+
+    const username = document.getElementById('newUsername').value.trim();
+    const role = document.getElementById('newRole').value;
+    const firstName = document.getElementById('newFirstname').value.trim();
+    const lastName = document.getElementById('newLastname').value.trim();
+    const phoneNumber = document.getElementById('newPhoneNumber').value.trim();
+    const position = document.getElementById('newPosition').value;
+    const position2 = document.getElementById('newPosition2').value;
+    const position3 = document.getElementById('newPosition3').value;
+    const status = document.querySelector('input[name="userStatus"]:checked').value;
+    const errorMessage = document.getElementById('errorMessage');
+
+    const token = localStorage.getItem('token');
+    try {
+        const response = await fetch(`http://localhost:3000/api/users/${currentUserEditingId}`, {
+            method: 'PUT',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ username, role, firstName, lastName, phoneNumber, position, position2, position3, status })
+        });
+
+        const responseText = await response.text(); // Obtenir le texte brut de la réponse
+        try {
+            const responseData = JSON.parse(responseText); // Essayer de parser le texte en JSON
+            if (response.ok) {
+                await loadUsers();
+                document.getElementById('addUserModal').style.display = 'none';
+                showConfirmationModal();
+            } else {
+                errorMessage.textContent = responseData.error || 'Une erreur s\'est produite';
+                errorMessage.style.display = 'block';
+            }
+        } catch (jsonParseError) {
+            console.error("Erreur lors du parsing JSON:", jsonParseError);
+            errorMessage.textContent = 'Réponse non JSON du serveur. Détails : ' + responseText;
+            errorMessage.style.display = 'block';
+        }
+    } catch (error) {
+        console.error('Erreur lors de la mise à jour de l\'utilisateur:', error);
+        errorMessage.textContent = 'Erreur lors de la connexion au serveur. Détails : ' + error.message;
+        errorMessage.style.display = 'block';
+    }
 }
 

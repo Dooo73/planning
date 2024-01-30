@@ -23,7 +23,7 @@ input[type="text"], input[type="password"] {
 }
 
 button[type="submit"] {
-    width: 100%;
+    width: 140%;
     padding: 12px;
     background: #007BFF;
     color: white;
@@ -358,7 +358,7 @@ button[type="submit"]:hover {
 .modal-content form input[type="submit"] {
     grid-column: 3; 
     padding: 10px 0; /* Ajuste la hauteur du bouton */
-    width: 150%; /* Utilise toute la largeur disponible de la grille */
+    width: 500%; /* Utilise toute la largeur disponible de la grille */
     font-size: 1rem; /* Taille de la police */
     background-color: #007bff; /* Couleur de fond */
     color: white; /* Couleur du texte */
@@ -375,13 +375,12 @@ button[type="submit"]:hover {
     background-color: #0056b3; /* Couleur de fond plus foncée au survol */
 }
 
-/* Style lorsque le bouton est désactivé */
-#addUserModal input[type="submit"]:disabled {
-    background-color: grey;
-    color: darkgray;
-    cursor: not-allowed;
-}
 
+button:disabled {
+    color: darkgray;
+    background-color: grey;
+    cursor: not-allowed; /* Curseur en forme de cercle barré */
+}
 
 
 /* Si tu veux centrer le bouton horizontalement entre la deuxième et la troisième colonne, utilise ceci : */

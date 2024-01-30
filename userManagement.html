@@ -61,9 +61,12 @@
                 
 
                 <div id="errorMessage" class="error-message"></div>
-                <button type="button" id="closeAddUserModal" class="button-close-modal">Fermer</button>
-                <input type="submit" value="Créer l'Utilisateur">
 
+                <button type="button" id="closeAddUserModal" class="button-close-modal">Fermer</button>
+
+                <button type="submit" id="createUserButton">Créer l'Utilisateur</button>
+                <button type="submit" id="saveChangesButton" style="display: none;">Enregistrer les modifications</button>
+                
                 <!-- Champs optionnels -->
                 <label for="phoneNumber">Téléphone (Optionnel):</label>
                 <input type="text" id="newPhoneNumber" name="phoneNumber">
