@@ -1,5 +1,5 @@
 //userController.js
-
+const { Op } = require('sequelize');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
 const { UserModel } = require('../models/sequelizeModels');
@@ -127,6 +127,19 @@ const updateUser = async (req, res) => {
         const userToUpdate = await UserModel.findByPk(userId);
         if (!userToUpdate) {
             return res.status(404).json({ message: "Utilisateur non trouvé" });
+        }
+
+           
+        // Vérifier si l'identifiant est utilisé par un autre utilisateur
+        const existingUser = await UserModel.findOne({ 
+            where: { 
+                username: username,
+                id: { [Op.ne]: userId } // Exclut l'utilisateur actuel de la vérification
+            } 
+        });
+
+        if (existingUser) {
+            return res.status(400).json({ error: "Cet Identifiant existe déjà." });
         }
 
         // Mettre à jour les informations de l'utilisateur

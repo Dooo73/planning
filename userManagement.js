@@ -130,10 +130,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
         }
         
-
-
-
-
         // Fonction pour choisir le genre et mettre à jour le champ de position
             function chooseGender(originalPosition, newPositionValue) {
                 ['newPosition', 'newPosition2', 'newPosition3'].forEach(function(positionId) {
@@ -149,7 +145,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 
 
-        // Nouvelle fonction pour valider le formulaire
+
+
+
+        // fonction pour valider le formulaire
         function validateUserForm() {
             const username = document.getElementById('newUsername').value.trim();
             const password = document.getElementById('newPassword').value;
@@ -179,7 +178,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             return true;
         }
 
-        // Nouvelle fonction pour soumettre le formulaire
+
+
+
+        // fonction pour soumettre le formulaire
         async function submitUserForm() {
             const username = document.getElementById('newUsername').value.trim();
             const password = document.getElementById('newPassword').value;
@@ -221,15 +223,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
 
-    document.getElementById('addUserButton').addEventListener('click', function() {
-        resetAddUserForm();
-        document.getElementById('addUserModal').style.display = 'block';
-    });
-
-    document.getElementById('closeAddUserModal').addEventListener('click', function() {
-        document.getElementById('addUserModal').style.display = 'none';
-        resetAddUserForm();
-    });
+   
 
      // Gestionnaire pour confirmer la suppression d'un utilisateur
      document.getElementById('confirmDeleteButton').addEventListener('click', async function() {
@@ -258,22 +252,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.getElementById('deleteConfirmationModal').style.display = 'none';
     });
     
-        // Fermer la modale de succès avec l'icône de fermeture
-document.getElementById('closeSuccessModalIcon').addEventListener('click', function() {
-    document.getElementById('successModal').style.display = 'none';
-});
 
-// Fermer la modale de succès avec le bouton "Fermer"
-document.getElementById('closeSuccessModalButton').addEventListener('click', function() {
-    document.getElementById('successModal').style.display = 'none';
-});
 
-    
 
-// Gestionnaire pour annuler la suppression d'un utilisateur
-document.getElementById('cancelDeleteButton').addEventListener('click', function() {
-    document.getElementById('deleteConfirmationModal').style.display = 'none';
-});
+
 
 document.getElementById('addUserForm').addEventListener('submit', async function(e) {
     e.preventDefault();
@@ -359,10 +341,20 @@ async function loadUsers() {
     }
 }
 
+
+
+
+
+
 function viewUser(userId) {
     console.log('Voir les détails de l\'utilisateur', userId);
     // Ajouter ici la logique pour afficher les détails de l'utilisateur
 }
+
+
+
+
+
 
 
 async function deleteUser(userId, username) {
@@ -372,10 +364,17 @@ async function deleteUser(userId, username) {
     document.getElementById('deleteConfirmationModal').style.display = 'block';
 }
 
+
+
+
 function validateInput(input) {
     const regex = /^[a-zA-Z0-9- ]+$/;  // Autorise lettres, chiffres, tirets et espaces
     return regex.test(input);
 }
+
+
+
+
 
 function resetAddUserForm() {
     document.getElementById('newUsername').value = '';
@@ -430,6 +429,10 @@ function resetAddUserForm() {
 
 }
 
+
+
+
+
 function showConfirmationModal() {
     console.log('showConfirmationModal appelée');
     const confirmationModal = document.getElementById('confirmationModal');
@@ -440,6 +443,24 @@ function showConfirmationModal() {
         console.error('Élément confirmationModal non trouvé');
     }
 }
+function showConfirmationModal2() {
+    console.log('showConfirmationModal2 appelée');
+    const confirmationModal2 = document.getElementById('confirmationModal2');
+    if (confirmationModal2) {
+        console.log('confirmationModal2 trouvé');
+        confirmationModal2.style.display = 'block';
+    } else {
+        console.error('Élément confirmationModal non trouvé');
+    }
+}
+
+
+
+
+
+
+
+
 // Fonction pour vérifier et afficher la liste déroulante appropriée
 function checkPosition(value, positionId) {
     var subPositionElements = {
@@ -559,15 +580,11 @@ function moveSubPositionsToLine(positionId) {
     });
 });
 
+
+
+
 // Initialiser la fonction d'ajout de postes supplémentaires
 var handleAddPosition = addAdditionalPosition();
-
-// Gestionnaire d'événements pour le bouton "Ajouter un poste supplémentaire"
-document.getElementById('addPositionButton').addEventListener('click', handleAddPosition);
-
-
-
-
 let isEditingUser = false; // Variable d'état pour suivre le mode de la fenêtre modale
 let currentUserEditingId = null; // Variable globale pour stocker l'ID de l'utilisateur
 
@@ -667,6 +684,10 @@ async function editUser(userId) {
 
 }
 
+
+
+
+
 function updateModalForEditing() {
     // Modifier le titre de la fenêtre modale
     document.querySelector('#addUserModal h2').textContent = 'Modifier l\'Utilisateur';
@@ -679,9 +700,13 @@ function updateModalForEditing() {
 
 }
 
-document.getElementById('saveChangesButton').addEventListener('click', function() {
-    updateUserForm();
-});
+
+
+
+
+
+
+
 
 
 async function updateUserForm() {
@@ -702,6 +727,18 @@ async function updateUserForm() {
     const errorMessage = document.getElementById('errorMessage');
 
     const token = localStorage.getItem('token');
+
+    
+    // Validation des entrées pour les champs vides et les caractères spéciaux
+    if (!firstName || !lastName || !username) {
+        // Si un champ est vide, on ne fait rien ici car l'attribut 'required' gère l'erreur
+        return; 
+    } else if (!validateInput(firstName) || !validateInput(lastName) || !validateInput(username)) {
+        errorMessage.textContent = "Les champs ne doivent contenir que des lettres, des chiffres, des tirets et des espaces.";
+        errorMessage.style.display = 'block';
+        return; // Empêche l'envoi des données si la validation échoue
+    }
+
     try {
         const response = await fetch(`http://localhost:3000/api/users/${currentUserEditingId}`, {
             method: 'PUT',
@@ -718,7 +755,9 @@ async function updateUserForm() {
             if (response.ok) {
                 await loadUsers();
                 document.getElementById('addUserModal').style.display = 'none';
-                showConfirmationModal();
+                showConfirmationModal2();
+                document.getElementById('errorMessage').textContent = '';
+                document.getElementById('errorMessage').style.display = 'none';
             } else {
                 errorMessage.textContent = responseData.error || 'Une erreur s\'est produite';
                 errorMessage.style.display = 'block';
@@ -735,3 +774,58 @@ async function updateUserForm() {
     }
 }
 
+
+
+document.getElementById('addUserButton').addEventListener('click', function() {
+    resetAddUserForm();
+    document.getElementById('addUserModal').style.display = 'block';
+});
+
+document.getElementById('closeAddUserModal').addEventListener('click', function() {
+    document.getElementById('addUserModal').style.display = 'none';
+    resetAddUserForm();
+});
+
+document.querySelector('.close').addEventListener('click', function() {
+        
+    document.getElementById('addUserModal').style.display = 'none';
+});
+
+document.getElementById('finishButton').addEventListener('click', function() {
+    document.getElementById('confirmationModal').style.display = 'none';
+});
+document.getElementById('finishButton2').addEventListener('click', function() {
+    document.getElementById('confirmationModal2').style.display = 'none';
+});
+
+
+document.getElementById('addAnotherUserButton').addEventListener('click', function() {
+    document.getElementById('confirmationModal').style.display = 'none';
+    resetAddUserForm();
+    document.getElementById('addUserModal').style.display = 'block';
+});
+
+// bouton "Ajouter un poste supplémentaire"
+document.getElementById('addPositionButton').addEventListener('click', handleAddPosition);
+
+// bouton "Enregistrer les modifications"
+document.getElementById('saveChangesButton').addEventListener('click', function() {
+    updateUserForm();
+});
+
+        // Fermer la modale de succès avec l'icône de fermeture
+document.getElementById('closeSuccessModalIcon').addEventListener('click', function() {
+    document.getElementById('successModal').style.display = 'none';
+});
+
+// Fermer la modale de succès avec le bouton "Fermer"
+document.getElementById('closeSuccessModalButton').addEventListener('click', function() {
+    document.getElementById('successModal').style.display = 'none';
+});
+
+    
+
+// annuler la suppression d'un utilisateur
+document.getElementById('cancelDeleteButton').addEventListener('click', function() {
+    document.getElementById('deleteConfirmationModal').style.display = 'none';
+});
