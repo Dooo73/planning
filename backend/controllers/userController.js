@@ -164,6 +164,27 @@ const updateUser = async (req, res) => {
     }
 };
 
+// Fonction pour réinitialiser le mot de passe d'un utilisateur
+const resetPassword = async (req, res) => {
+    try {
+        const { userId } = req.params;
+        const { newPassword } = req.body;
+
+        const hashedPassword = await bcrypt.hash(newPassword, saltRounds);
+
+        const user = await UserModel.findByPk(userId);
+        if (!user) {
+            return res.status(404).json({ message: "Utilisateur non trouvé" });
+        }
+
+        user.password = hashedPassword;
+        await user.save();
+
+        res.status(200).json({ message: "Mot de passe réinitialisé avec succès" });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
 
 module.exports = {
     createUser,
@@ -172,4 +193,5 @@ module.exports = {
     deleteUser,
     getUser,
     updateUser,
+    resetPassword,
 };

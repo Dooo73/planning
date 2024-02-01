@@ -650,7 +650,9 @@ async function editUser(userId) {
     document.getElementById('saveChangesButton').disabled = true;
     document.getElementById('createUserButton').style.display = 'none';
     document.getElementById('saveChangesButton').style.display = 'block';
-   
+     // Affiche le bouton de réinitialisation du mot de passe en mode édition
+    document.getElementById('resetPasswordButton').style.display = 'block';
+
 
      // Gérer les postes supplémentaires
      if (userData.position2) {
@@ -686,7 +688,7 @@ async function editUser(userId) {
      // Mettre à jour le mode de la fenêtre modale
      isEditingUser = true;
      updateModalForEditing();
-     
+
      formMode = 'update'; // Change le mode pour mise à jour
      updateModalForEditing();
 
@@ -792,7 +794,40 @@ function resetFormForCreate() {
     // Autres réinitialisations nécessaires
     document.getElementById('createUserButton').style.display = 'block';
     document.getElementById('saveChangesButton').style.display = 'none';
+     // Cache le bouton de réinitialisation du mot de passe en mode création
+     document.getElementById('resetPasswordButton').style.display = 'none';
+
 }
+
+
+document.getElementById('resetPasswordButton').addEventListener('click', async () => {
+    const userId = currentUserEditingId; // Assure-toi que cette variable contient l'ID de l'utilisateur à modifier
+    const newPassword = 'nouveauMotDePasse'; // Ici, définis le nouveau mot de passe
+    const token = localStorage.getItem('token');
+
+    try {
+        const response = await fetch(`http://localhost:3000/api/users/${userId}/reset-password`, {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${token}`, // Remplace par le token JWT réel
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ newPassword })
+        });
+
+        if (response.ok) {
+            // Gestion en cas de succès
+            console.log('Mot de passe réinitialisé avec succès');
+        } else {
+            // Gestion en cas d'erreur de la réponse
+            console.error('Erreur lors de la réinitialisation du mot de passe');
+        }
+    } catch (error) {
+        // Gestion des erreurs de requête
+        console.error('Erreur lors de l\'envoi de la requête:', error);
+    }
+});
+
 
 
 document.getElementById('addUserButton').addEventListener('click', function() {

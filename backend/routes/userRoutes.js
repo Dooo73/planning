@@ -1,7 +1,7 @@
 //userRoutes.js
 
 const express = require('express');
-const { createUser, loginUser, listUsers, deleteUser, getUser, updateUser } = require('../controllers/userController');
+const { createUser, loginUser, listUsers, deleteUser, getUser, updateUser, resetPassword  } = require('../controllers/userController');
 const { verifyToken, verifyRole } = require('../middleware/verifyToken');
 const router = express.Router();
 
@@ -23,5 +23,7 @@ router.get('/users/:id', verifyToken, verifyRole('SUPERVISEUR'), getUser);
 // Route pour mettre à jour un utilisateur
 router.put('/users/:id', verifyToken, verifyRole('SUPERVISEUR'), updateUser);
 
+// Route pour réinitialiser le mot de passe
+router.post('/users/:userId/reset-password', verifyToken, verifyRole('SUPERVISEUR'), resetPassword);
 
 module.exports = router;

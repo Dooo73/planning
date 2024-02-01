@@ -204,6 +204,26 @@ button[type="submit"]:hover {
     background-color: #003a77;
 }
 
+
+.button-reset-password {
+    background-color: #f44336; /* Rouge */
+    color: white;
+    padding: 10px 20px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    opacity: 0.9;
+    grid-column: 3; /* Colonne 3 */
+    grid-row: 3; /* Ligne 3 */
+}
+
+.button-reset-password:hover {
+    opacity: 1;
+}
+
+
 /* Styles pour les boutons d'action dans la modale de suppression */
 .delete-confirmation-buttons {
     
