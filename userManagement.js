@@ -1,3 +1,6 @@
+let formMode = 'create'; // Par défaut en mode création
+
+
 document.addEventListener('DOMContentLoaded', async () => {
     await loadUsers();
 
@@ -256,33 +259,35 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 
 
-
-document.getElementById('addUserForm').addEventListener('submit', async function(e) {
-    e.preventDefault();
-
-    const positions = [
-        document.getElementById('newPosition').value, 
-        document.getElementById('newPosition2').value, 
-        document.getElementById('newPosition3').value
-    ];
-
-    for (const position of positions) {
-        if (hasInclusiveWriting(position)) {
-            try {
-                await showInclusiveWritingModal(position);
-            } catch (error) {
-                console.error('Error in inclusive writing modal:', error);
-                // Gérer l'erreur si nécessaire
-                return; // Arrêter le traitement si une erreur se produit
+    document.getElementById('addUserForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+    
+        const positions = [
+            document.getElementById('newPosition').value, 
+            document.getElementById('newPosition2').value, 
+            document.getElementById('newPosition3').value
+        ];
+    
+        for (const position of positions) {
+            if (hasInclusiveWriting(position)) {
+                try {
+                    await showInclusiveWritingModal(position);
+                } catch (error) {
+                    console.error('Error in inclusive writing modal:', error);
+                    return; // Arrêter le traitement si une erreur se produit
+                }
             }
         }
-    }
-
-    if (validateUserForm()) {
-        await submitUserForm();
-    }
-});
-
+    
+        if (validateUserForm()) {
+            if (formMode === 'update') {
+                await updateUserForm(); // Appel pour la mise à jour
+            } else {
+                await submitUserForm(); // Appel pour la création
+            }
+        }
+    });
+    
 
 
     document.querySelector('.close').addEventListener('click', function() {
@@ -588,6 +593,10 @@ var handleAddPosition = addAdditionalPosition();
 let isEditingUser = false; // Variable d'état pour suivre le mode de la fenêtre modale
 let currentUserEditingId = null; // Variable globale pour stocker l'ID de l'utilisateur
 
+
+
+
+
 async function editUser(userId) {
     console.log('Modifier l\'utilisateur', userId);
     currentUserEditingId = userId; // Stocke l'ID de l'utilisateur
@@ -677,7 +686,9 @@ async function editUser(userId) {
      // Mettre à jour le mode de la fenêtre modale
      isEditingUser = true;
      updateModalForEditing();
-
+     
+     formMode = 'update'; // Change le mode pour mise à jour
+     updateModalForEditing();
 
     // Afficher la fenêtre modale pour la modification
     document.getElementById('addUserModal').style.display = 'block';
@@ -774,12 +785,21 @@ async function updateUserForm() {
     }
 }
 
+// Nouvelle fonction pour réinitialiser le formulaire en mode de création
+function resetFormForCreate() {
+    formMode = 'create';
+    resetAddUserForm();
+    // Autres réinitialisations nécessaires
+    document.getElementById('createUserButton').style.display = 'block';
+    document.getElementById('saveChangesButton').style.display = 'none';
+}
 
 
 document.getElementById('addUserButton').addEventListener('click', function() {
-    resetAddUserForm();
+    resetFormForCreate();
     document.getElementById('addUserModal').style.display = 'block';
 });
+
 
 document.getElementById('closeAddUserModal').addEventListener('click', function() {
     document.getElementById('addUserModal').style.display = 'none';
@@ -808,9 +828,10 @@ document.getElementById('addAnotherUserButton').addEventListener('click', functi
 // bouton "Ajouter un poste supplémentaire"
 document.getElementById('addPositionButton').addEventListener('click', handleAddPosition);
 
-// bouton "Enregistrer les modifications"
+// Bouton pour enregistrer les modifications
 document.getElementById('saveChangesButton').addEventListener('click', function() {
-    updateUserForm();
+    formMode = 'update'; // Change le mode pour mise à jour
+    document.getElementById('addUserForm').dispatchEvent(new Event('submit'));
 });
 
         // Fermer la modale de succès avec l'icône de fermeture
