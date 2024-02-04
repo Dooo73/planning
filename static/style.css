@@ -276,7 +276,7 @@ button[type="submit"]:hover {
 .modal-content form {
     display: grid;
     grid-template-columns: auto auto auto auto; /* Quatre colonnes */
-    grid-template-rows: auto auto auto auto auto auto 1fr; /* Sept lignes avec un espace réduit pour la dernière ligne */
+    grid-template-rows: auto auto auto auto auto auto auto 1fr; /* Sept lignes avec un espace réduit pour la dernière ligne */
     gap: 20px; /* Espace uniforme entre les colonnes */
     row-gap: 10px; /* Espace réduit entre les lignes */
     align-items: center; /* Alignement vertical */
@@ -360,7 +360,7 @@ button[type="submit"]:hover {
     padding: 10px 0; /* Ajuste la hauteur du bouton */
     width: 60%; /* Utilise toute la largeur disponible de la grille */
     font-size: 1rem; /* Taille de la police */
-    background-color: #00244a; /* Exemple de couleur rouge */
+    background-color: #00244a; 
     color: white;
     border: none;
     padding: 10px 20px;
@@ -370,6 +370,11 @@ button[type="submit"]:hover {
     font-size: 1rem;
     margin-left: 30px;
 }
+
+.small-text {
+    font-size: smaller; 
+}
+
 
 .button-close-modal:hover {
     background-color: #003a77; /* Couleur plus foncée au survol */
@@ -531,6 +536,8 @@ button:disabled {
     display: flex;
     align-items: center;
     gap: 10px; /* Ajuste cette valeur si nécessaire */
+    grid-column: 3;
+    grid-row: 2;   
 }
 
 

@@ -444,6 +444,22 @@ function resetAddUserForm() {
     document.getElementById('addPositionButton').style.display = 'block';
     addPositionButton.style.gridRow = 6;
 
+    // Rétablir le texte original du bouton de fermeture
+    const closeButton = document.getElementById('closeAddUserModal');
+    closeButton.textContent = 'Fermer';
+    closeButton.style.width = ''; // Réinitialise à la valeur par défaut 
+    closeButton.style.marginLeft = '30px';
+
+
+    // Rétablir le texte original du label pour le mot de passe
+    const newPasswordLabel = document.querySelector('label[for="password"]');
+    newPasswordLabel.textContent = 'Mot de passe:';
+    
+    // Rétablir les boutons radio dans la ligne par défaut
+    const userStatusContainer = document.getElementById('userStatusContainer');
+    userStatusContainer.style.gridRow = '2'; // Nouvelle position
+    userStatusContainer.style.gridColumn = '3'; 
+
     isEditingUser = false;
     document.querySelector('#addUserModal h2').textContent = 'Nouvel Utilisateur';
     document.getElementById('newPassword').style.display = 'block';
@@ -844,9 +860,37 @@ function resetFormForCreate() {
 
 
 document.getElementById('resetPasswordButton').addEventListener('click', () => {
-    // Affiche les champs pour le nouveau mot de passe
-    document.getElementById('newPassword').style.display = 'block';
-    document.getElementById('newPasswordConfirm').style.display = 'block';
+    // Sélectionner les éléments nécessaires
+    const newPasswordField = document.getElementById('newPassword');
+    const newPasswordConfirmField = document.getElementById('newPasswordConfirm');
+    const newPasswordLabel = document.querySelector('label[for="password"]');
+    const newPasswordConfirmLabel = document.querySelector('label[for="passwordConfirm"]');
+    const resetPasswordButton = document.getElementById('resetPasswordButton');
+
+   
+    // Afficher les champs et les labels pour les nouveaux mots de passe
+    newPasswordField.style.display = 'block';
+    newPasswordConfirmField.style.display = 'block';
+    newPasswordLabel.style.display = 'block';
+    newPasswordConfirmLabel.style.display = 'block';
+
+    // Masquer le bouton de réinitialisation du mot de passe
+    resetPasswordButton.style.display = 'none';
+
+    // Modifier le texte du label pour le nouveau mot de passe
+    newPasswordLabel.textContent = 'Nouveau mot de passe:';
+
+     // Modifier le texte du bouton de fermeture avec une balise span
+    const closeButton = document.getElementById('closeAddUserModal');
+    closeButton.innerHTML = 'Fermer <span class="small-text">(Annuler la réinitialisation du mot de passe)</span>';
+    closeButton.style.width = 'auto';
+    closeButton.style.marginLeft = '0';
+
+    // Déplace les boutons radio dans la nouvelle ligne
+    const userStatusContainer = document.getElementById('userStatusContainer');
+    userStatusContainer.style.gridRow = '4'; // Nouvelle position
+
+
 });
 
 
