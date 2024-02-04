@@ -23,7 +23,7 @@ input[type="text"], input[type="password"] {
 }
 
 button[type="submit"] {
-    width: 140%;
+    width: 100%;
     padding: 12px;
     background: #007BFF;
     color: white;
@@ -213,10 +213,12 @@ button[type="submit"]:hover {
     border: none;
     border-radius: 4px;
     cursor: pointer;
-    width: 100%;
+    width: 60%;
     opacity: 0.9;
-    grid-column: 3; /* Colonne 3 */
+    grid-column-start: 3; /* Commence à la colonne 3 */
+    grid-column-end: 5; /* S'étend jusqu'à la colonne 4 */
     grid-row: 3; /* Ligne 3 */
+    justify-self: center; /* Centre le bouton horizontalement */
 }
 
 .button-reset-password:hover {
@@ -357,6 +359,7 @@ button[type="submit"]:hover {
 /* Style pour le bouton 'Fermer' */
 .button-close-modal {
     grid-column: 2 ; 
+    grid-row: 6; 
     padding: 10px 0; /* Ajuste la hauteur du bouton */
     width: 60%; /* Utilise toute la largeur disponible de la grille */
     font-size: 1rem; /* Taille de la police */
@@ -379,11 +382,15 @@ button[type="submit"]:hover {
 .button-close-modal:hover {
     background-color: #003a77; /* Couleur plus foncée au survol */
 }
-/* Bouton 'Enregistrer' */
-.modal-content form input[type="submit"] {
+
+
+/* Styles spécifiques pour les boutons 'Créer l'Utilisateur' et 'Enregistrer les modifications' */
+#createUserButton,
+#saveChangesButton {
     grid-column: 3; 
+    grid-row: 6; 
     padding: 10px 0; /* Ajuste la hauteur du bouton */
-    width: 500%; /* Utilise toute la largeur disponible de la grille */
+    width: 140%; /* Utilise toute la largeur disponible de la grille */
     font-size: 1rem; /* Taille de la police */
     background-color: #007bff; /* Couleur de fond */
     color: white; /* Couleur du texte */
@@ -395,10 +402,20 @@ button[type="submit"]:hover {
     margin-right: 8px;
 }
 
-/* Effet de survol pour le bouton 'Enregistrer' */
-.modal-content form input[type="submit"]:hover {
+#createUserButton:hover,
+#saveChangesButton:hover {
     background-color: #0056b3; /* Couleur de fond plus foncée au survol */
 }
+
+
+
+
+
+
+
+
+
+
 
 
 button:disabled {
@@ -427,25 +444,25 @@ button:disabled {
     line-height: 30px; /* Centrer verticalement le symbole + */
     text-align: center; /* Centrer horizontalement le symbole + */
     grid-column: 1;
-    grid-row: 6;
+    grid-row: 7;
     margin-top: 65px
 }
 
 .modal-content form label[for="position"],
 .modal-content form #newPosition{
     
-    grid-row: 6; 
+    grid-row: 7; 
 }
 
 .modal-content form label[id="labelPosition2"],
 .modal-content form #newPosition2 {
-    grid-row: 7; 
+    grid-row: 8; 
     
 }
 
 .modal-content form label[id="labelPosition3"],
 .modal-content form #newPosition3 {
-    grid-row: 8; 
+    grid-row: 9; 
     
 }
 
@@ -454,14 +471,14 @@ button:disabled {
 .modal-content form #subPositionAssistant,
 .modal-content form #subPositionAgent {
     display: none;
-    grid-row: 6; 
+    grid-row: 7; 
     margin-top: 65px;
 }
 
 
 .modal-content form label[for="phoneNumber"],
 .modal-content form #newPhoneNumber{
-    grid-row: 6; 
+    grid-row: 7; 
 }
 
 
@@ -469,7 +486,7 @@ button:disabled {
 .error-message {
     grid-column: 1 / -1; /* S'étend sur toutes les colonnes */
     text-align: center; /* Centre le message d'erreur */
-    grid-row: 4; /* Sixième ligne */
+    grid-row: 5; 
 }
 
 .masculine-button {

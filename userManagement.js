@@ -442,7 +442,7 @@ function resetAddUserForm() {
     // Réafficher le bouton pour ajouter un poste supplémentaire
     document.getElementById('labelPosition1').innerText = 'Poste (Optionnel):';
     document.getElementById('addPositionButton').style.display = 'block';
-    addPositionButton.style.gridRow = 6;
+    addPositionButton.style.gridRow = 7;
 
     // Rétablir le texte original du bouton de fermeture
     const closeButton = document.getElementById('closeAddUserModal');
@@ -576,10 +576,10 @@ function addAdditionalPosition() {
             if (nextPositionNumber === 2) {
                 labelPosition1.textContent = 'Poste 1';
                 labelPosition2.style.display = 'block';
-                buttonAddPosition.style.gridRow = 7;
+                buttonAddPosition.style.gridRow = 8;
             } else if (nextPositionNumber === 3) {
                 labelPosition3.style.display = 'block';
-                buttonAddPosition.style.gridRow = 8;
+                buttonAddPosition.style.gridRow = 9;
             }
             newPositionElement.style.display = 'block';
             nextPositionNumber++;
@@ -711,10 +711,10 @@ async function editUser(userId) {
     } else {
         // Afficher le bouton et ajuster sa position
         document.getElementById('addPositionButton').style.display = 'block';
-        let buttonRow = 6; // Ligne de base pour le bouton
+        let buttonRow = 7; // Ligne de base pour le bouton
 
         if (document.getElementById('newPosition2').style.display === 'block') {
-            buttonRow = 7;
+            buttonRow = 8;
             labelPosition1.textContent = 'Poste 1';
         }
 
