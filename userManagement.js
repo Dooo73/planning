@@ -279,6 +279,25 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         }
     
+        // Vérifications spécifiques pour les mots de passe en mode édition
+        if (formMode === 'update' && document.getElementById('newPassword').style.display !== 'none') {
+            const password = document.getElementById('newPassword').value;
+            const passwordConfirm = document.getElementById('newPasswordConfirm').value;
+            const errorMessage = document.getElementById('errorMessage');
+    
+            if (password === '' || passwordConfirm === '') {
+                errorMessage.textContent = "Veuillez remplir les champs de mot de passe.";
+                errorMessage.style.display = 'block';
+                return;
+            }
+    
+            if (password !== passwordConfirm) {
+                errorMessage.textContent = "Les mots de passe ne correspondent pas.";
+                errorMessage.style.display = 'block';
+                return;
+            }
+        }
+    
         if (validateUserForm()) {
             if (formMode === 'update') {
                 await updateUserForm(); // Appel pour la mise à jour
@@ -287,6 +306,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         }
     });
+    
     
 
 
@@ -741,15 +761,37 @@ async function updateUserForm() {
 
     const token = localStorage.getItem('token');
 
-    
+    let newPassword = null;
+    if (document.getElementById('newPassword').style.display !== 'none') {
+        newPassword = document.getElementById('newPassword').value;
+        const passwordConfirm = document.getElementById('newPasswordConfirm').value;
+        if (!newPassword || newPassword !== passwordConfirm) {
+            errorMessage.textContent = "Les mots de passe ne correspondent pas.";
+            errorMessage.style.display = 'block';
+            return;
+        }
+        // Tu peux ajouter des validations supplémentaires pour le mot de passe ici si nécessaire
+    }
+
     // Validation des entrées pour les champs vides et les caractères spéciaux
     if (!firstName || !lastName || !username) {
-        // Si un champ est vide, on ne fait rien ici car l'attribut 'required' gère l'erreur
+        errorMessage.textContent = "Les champs requis ne peuvent pas être vides.";
+        errorMessage.style.display = 'block';
         return; 
     } else if (!validateInput(firstName) || !validateInput(lastName) || !validateInput(username)) {
         errorMessage.textContent = "Les champs ne doivent contenir que des lettres, des chiffres, des tirets et des espaces.";
         errorMessage.style.display = 'block';
-        return; // Empêche l'envoi des données si la validation échoue
+        return;
+    }
+
+    // Préparation des données de l'utilisateur pour la mise à jour
+    let userData = {
+        username, role, firstName, lastName, phoneNumber, position, position2, position3, status
+    };
+
+    // Inclure le nouveau mot de passe seulement s'il a été fourni
+    if (newPassword) {
+        userData.password = newPassword;
     }
 
     try {
@@ -759,12 +801,12 @@ async function updateUserForm() {
                 'Authorization': `Bearer ${token}`,
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({ username, role, firstName, lastName, phoneNumber, position, position2, position3, status })
+            body: JSON.stringify(userData)
         });
 
-        const responseText = await response.text(); // Obtenir le texte brut de la réponse
+        const responseText = await response.text();
         try {
-            const responseData = JSON.parse(responseText); // Essayer de parser le texte en JSON
+            const responseData = JSON.parse(responseText);
             if (response.ok) {
                 await loadUsers();
                 document.getElementById('addUserModal').style.display = 'none';
@@ -787,7 +829,8 @@ async function updateUserForm() {
     }
 }
 
-// Nouvelle fonction pour réinitialiser le formulaire en mode de création
+
+// fonction pour réinitialiser le formulaire en mode de création
 function resetFormForCreate() {
     formMode = 'create';
     resetAddUserForm();
@@ -800,33 +843,12 @@ function resetFormForCreate() {
 }
 
 
-document.getElementById('resetPasswordButton').addEventListener('click', async () => {
-    const userId = currentUserEditingId; // Assure-toi que cette variable contient l'ID de l'utilisateur à modifier
-    const newPassword = 'nouveauMotDePasse'; // Ici, définis le nouveau mot de passe
-    const token = localStorage.getItem('token');
-
-    try {
-        const response = await fetch(`http://localhost:3000/api/users/${userId}/reset-password`, {
-            method: 'POST',
-            headers: {
-                'Authorization': `Bearer ${token}`, // Remplace par le token JWT réel
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({ newPassword })
-        });
-
-        if (response.ok) {
-            // Gestion en cas de succès
-            console.log('Mot de passe réinitialisé avec succès');
-        } else {
-            // Gestion en cas d'erreur de la réponse
-            console.error('Erreur lors de la réinitialisation du mot de passe');
-        }
-    } catch (error) {
-        // Gestion des erreurs de requête
-        console.error('Erreur lors de l\'envoi de la requête:', error);
-    }
+document.getElementById('resetPasswordButton').addEventListener('click', () => {
+    // Affiche les champs pour le nouveau mot de passe
+    document.getElementById('newPassword').style.display = 'block';
+    document.getElementById('newPasswordConfirm').style.display = 'block';
 });
+
 
 
 
@@ -880,8 +902,11 @@ document.getElementById('closeSuccessModalButton').addEventListener('click', fun
 });
 
     
-
 // annuler la suppression d'un utilisateur
 document.getElementById('cancelDeleteButton').addEventListener('click', function() {
     document.getElementById('deleteConfirmationModal').style.display = 'none';
 });
+
+async function resetPassword(userId, newPassword) {
+    // ...logique pour envoyer la requête de réinitialisation...
+}

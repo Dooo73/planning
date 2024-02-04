@@ -121,7 +121,7 @@ const getUser = async (req, res) => {
 const updateUser = async (req, res) => {
     try {
         const userId = req.params.id;
-        const { username, role, firstName, lastName, phoneNumber, status, position, position2, position3 } = req.body;
+        const { username, role, firstName, lastName, phoneNumber, status, position, position2, position3, password } = req.body;
 
         // Trouver l'utilisateur par son ID
         const userToUpdate = await UserModel.findByPk(userId);
@@ -129,7 +129,6 @@ const updateUser = async (req, res) => {
             return res.status(404).json({ message: "Utilisateur non trouvé" });
         }
 
-           
         // Vérifier si l'identifiant est utilisé par un autre utilisateur
         const existingUser = await UserModel.findOne({ 
             where: { 
@@ -153,6 +152,12 @@ const updateUser = async (req, res) => {
         userToUpdate.position2 = position2;
         userToUpdate.position3 = position3;
 
+        // Vérifier et hacher le nouveau mot de passe, si fourni
+        if (password && password.trim() !== '') {
+            const hashedPassword = await bcrypt.hash(password, saltRounds);
+            userToUpdate.password = hashedPassword;
+        }
+
         // Enregistrer les modifications
         await userToUpdate.save();
 
@@ -163,6 +168,7 @@ const updateUser = async (req, res) => {
         res.status(500).json({ error: error.message });
     }
 };
+
 
 // Fonction pour réinitialiser le mot de passe d'un utilisateur
 const resetPassword = async (req, res) => {
