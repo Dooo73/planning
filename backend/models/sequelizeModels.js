@@ -1,3 +1,5 @@
+//sequelizeModels.js
+
 const Sequelize = require('sequelize');
 const sequelize = require('../database'); // Ajuste le chemin si nécessaire
 

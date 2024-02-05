@@ -1,5 +1,8 @@
 let formMode = 'create'; // Par défaut en mode création
-
+let currentPage = 1;
+let itemsPerPage = 20;
+let totalUsers; // Le nombre total d'utilisateurs dans la base de données
+let totalPages; // Le nombre total de pages
 
 document.addEventListener('DOMContentLoaded', async () => {
     await loadUsers();
@@ -337,10 +340,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 
 
-
-async function loadUsers() {
+async function loadUsers(page = currentPage, limit = itemsPerPage) {
     const token = localStorage.getItem('token');
-    const response = await fetch('http://localhost:3000/api/users', {
+    const response = await fetch(`http://localhost:3000/api/users?page=${page}&limit=${limit}`, {
         method: 'GET',
         headers: {
             'Authorization': `Bearer ${token}`,
@@ -349,23 +351,40 @@ async function loadUsers() {
     });
 
     if (response.ok) {
-        const users = await response.json();
+        const responseData = await response.json();
+        const users = responseData.users; 
+        totalUsers = responseData.totalUsers;
+        totalPages = Math.ceil(totalUsers / itemsPerPage);
+
+        // Vider la liste existante avant d'ajouter les nouveaux utilisateurs
         const usersList = document.getElementById('usersList');
+        usersList.innerHTML = ''; // Ajoute cette ligne pour vider la liste existante
+
+        // Ajoute ensuite les nouveaux utilisateurs
         usersList.innerHTML = users.map(user => `
             <div class="user-item">
                 <span>${user.firstName} ${user.lastName} - ${user.role} - ${user.username}</span>
                 <div class="user-actions">
-                    <span class="user-status" style="color: ${user.status === 'ACTIF' ? 'green' : 'red'};">${user.status}</span>                    <button class="button-voir" onclick="viewUser(${user.id})">Voir</button>
+                    <span class="user-status ${user.status === 'ACTIF' ? 'status-actif' : 'status-inactif'}">${user.status}</span>
+                    <button class="button-voir" onclick="viewUser(${user.id})">Voir</button>
                     <button class="button-modifier" onclick="editUser(${user.id})">Modifier</button>
                     <button class="button-supprimer" onclick="deleteUser(${user.id}, '${user.firstName} ${user.lastName}')">Supprimer</button>
                 </div>
             </div>
         `).join('');
+
+        updatePaginationDisplay();
     } else {
         console.error('Erreur lors du chargement des utilisateurs');
     }
 }
 
+
+
+function updatePaginationDisplay() {
+    // Met à jour l'affichage des informations de pagination
+    document.getElementById('paginationNumbers').textContent = `Page ${currentPage} / ${totalPages}`;
+}
 
 
 
@@ -953,4 +972,38 @@ document.getElementById('cancelDeleteButton').addEventListener('click', function
 
 async function resetPassword(userId, newPassword) {
     // ...logique pour envoyer la requête de réinitialisation...
+}
+
+document.getElementById('displayCount').addEventListener('change', function() {
+    itemsPerPage = parseInt(this.value);
+    currentPage = 1;
+    loadUsers(currentPage, itemsPerPage);
+});
+
+document.getElementById('prevPage').addEventListener('click', previousPage);
+document.getElementById('nextPage').addEventListener('click', nextPage);
+
+
+function nextPage() {
+    if (currentPage < totalPages) {
+        currentPage++;
+        loadUsers();
+    }
+}
+
+function previousPage() {
+    if (currentPage > 1) {
+        currentPage--;
+        loadUsers();
+    }
+}
+
+function firstPage() {
+    currentPage = 1;
+    loadUsers();
+}
+
+function lastPage() {
+    currentPage = totalPages;
+    loadUsers();
 }

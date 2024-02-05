@@ -40,9 +40,25 @@ const loginUser = async (req, res) => {
 // affiche la liste des utilisateurs
 const listUsers = async (req, res) => {
     try {
-        // Récupère tous les utilisateurs de la base de données
-        const users = await UserModel.findAll();
-        res.status(200).json(users);
+        const limit = parseInt(req.query.limit) || 20; // Nombre d'utilisateurs par page
+        const page = parseInt(req.query.page) || 1;    // Numéro de la page
+        const offset = (page - 1) * limit;             // Calcul de l'offset
+
+        // Récupère les utilisateurs de la base de données avec pagination
+        const { rows, count } = await UserModel.findAndCountAll({
+            limit: limit,
+            offset: offset
+        });
+
+        // Calcul du nombre total de pages
+        const totalPages = Math.ceil(count / limit);
+
+        res.status(200).json({ 
+            users: rows, 
+            totalUsers: count, 
+            totalPages: totalPages,
+            currentPage: page 
+        });
     } catch (error) {
         res.status(500).json({ error: error.message });
     }

@@ -42,6 +42,15 @@ button[type="submit"]:hover {
     margin-top: 10px;
 }
 
+
+
+
+
+
+
+
+
+
 /* Styles spécifiques pour userManagement.html */
 .user-list {
     margin-top: 20px;
@@ -117,13 +126,30 @@ button[type="submit"]:hover {
     
 }
 
-/* Style pour les checkbox dans la liste des utilisateurs */
-.user-item .user-actions input[type="checkbox"] {
-    transform: scale(2.2); /* Augmente la taille */
-    cursor: not-allowed; /* Change le curseur pour indiquer que la checkbox est inutilisable */
-    margin-top: 15px;
+.user-status {
+    padding: 5px 10px;
+    border-radius: 4px;
+    color: white;
+    font-weight: bold;
+    display: inline-block;
 }
 
+.status-actif {
+    background-color: #007bff; /* Bleu pour ACTIF */
+}
+
+.status-inactif {
+    background-color: #ff7f50; /* Orange pour INACTIF */
+}
+
+
+.user-item:nth-child(odd) {
+    background-color: #ffffff; /* Lignes impaires en blanc */
+}
+
+.user-item:nth-child(even) {
+    background-color: #f2f2f2; /* Lignes paires en gris clair */
+}
 
 
 
@@ -409,16 +435,7 @@ button[type="submit"]:hover {
 
 
 
-
-
-
-
-
-
-
-
-
-button:disabled {
+#saveChangesButton:disabled {
     color: darkgray;
     background-color: grey;
     cursor: not-allowed; /* Curseur en forme de cercle barré */
