@@ -3,38 +3,43 @@
 <head>
     <title>Gestion des utilisateurs</title>
     <link rel="stylesheet" href="static/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" rel="stylesheet">
+
 </head>
 <body>
     <div id="userManagementApp">
         <h1>Gestion des utilisateurs</h1>
         <button id="addUserButton" class="button-ajouter">Ajouter un utilisateur</button>
 
-         <!-- Sélecteur pour le nombre d'éléments à afficher -->
-         <div class="display-options">
-            <label for="displayCount">Afficher</label>
-            <select id="displayCount">
-                <option value="10">10</option>
-                <option value="20" selected>20</option>
-                <option value="50">50</option>
-            </select>
-            <span>éléments</span>
-        </div>
+     
 
         <div class="user-list" id="usersList">
           <!-- Les utilisateurs seront injectés ici par JavaScript -->
         </div>
 
-    <!-- Système de pagination -->
-        <div class="pagination">
-            <button onclick="firstPage()">|<</button>
-            <button onclick="previousPage()"><<</button>
-            <span id="paginationNumbers"></span>
-            <button onclick="nextPage()">>></button>
-            <button onclick="lastPage()">>|</button>
-
+        <div class="pagination-container">
+            <div class="display-options">
+                <label for="displayCount">Afficher</label>
+                <select id="displayCount">
+                    <option value="10" selected>10</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                </select>
+                <span> éléments</span>
+            </div>
+            
+            <div class="pagination">
+                <button id="firstPage"><i class="fas fa-angle-double-left pagination-icon"></i></button>
+                <button id="prevPage"><i class="fas fa-angle-left pagination-icon"></i></button>
+                <span id="paginationNumbers"></span>
+                <button id="nextPage"><i class="fas fa-angle-right pagination-icon"></i></button>
+                <button id="lastPage"><i class="fas fa-angle-double-right pagination-icon"></i></button>
+            </div>
         </div>
+        
+        
 
-   
+
 
     <!-- Fenêtre modale pour ajouter un utilisateur -->
     <div id="addUserModal" class="modal">

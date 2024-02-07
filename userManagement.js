@@ -1,6 +1,6 @@
 let formMode = 'create'; // Par défaut en mode création
 let currentPage = 1;
-let itemsPerPage = 20;
+let itemsPerPage = 10;
 let totalUsers; // Le nombre total d'utilisateurs dans la base de données
 let totalPages; // Le nombre total de pages
 
@@ -384,6 +384,15 @@ async function loadUsers(page = currentPage, limit = itemsPerPage) {
 function updatePaginationDisplay() {
     // Met à jour l'affichage des informations de pagination
     document.getElementById('paginationNumbers').textContent = `Page ${currentPage} / ${totalPages}`;
+
+        // Masque le bouton "Précédent" si c'est la première page
+        document.getElementById('prevPage').style.visibility  = currentPage === 1 ? 'hidden' : 'visible';
+        document.getElementById('firstPage').style.visibility  = currentPage === 1 ? 'hidden' : 'visible';
+
+        // Masque le bouton "Suivant" si c'est la dernière page
+        document.getElementById('nextPage').style.visibility  = currentPage === totalPages ? 'hidden' : 'visible';
+        document.getElementById('lastPage').style.visibility  = currentPage === totalPages ? 'hidden' : 'visible';
+
 }
 
 
@@ -613,16 +622,16 @@ function moveSubPositionsToLine(positionId) {
     var gridRow;
     switch (positionId) {
         case 'newPosition':
-            gridRow = 6;
-            break;
-        case 'newPosition2':
             gridRow = 7;
             break;
-        case 'newPosition3':
+        case 'newPosition2':
             gridRow = 8;
             break;
+        case 'newPosition3':
+            gridRow = 9;
+            break;
         default:
-            gridRow = 6;
+            gridRow = 7;
             break;
     }
 
@@ -980,30 +989,38 @@ document.getElementById('displayCount').addEventListener('change', function() {
     loadUsers(currentPage, itemsPerPage);
 });
 
-document.getElementById('prevPage').addEventListener('click', previousPage);
-document.getElementById('nextPage').addEventListener('click', nextPage);
+    document.getElementById('firstPage').addEventListener('click', firstPage);
+    document.getElementById('prevPage').addEventListener('click', previousPage);
+    document.getElementById('nextPage').addEventListener('click', nextPage);
+    document.getElementById('lastPage').addEventListener('click', lastPage);
+
 
 
 function nextPage() {
     if (currentPage < totalPages) {
         currentPage++;
-        loadUsers();
+        loadUsers(currentPage, itemsPerPage);
+        updatePaginationDisplay();
     }
 }
 
 function previousPage() {
     if (currentPage > 1) {
         currentPage--;
-        loadUsers();
+        loadUsers(currentPage, itemsPerPage);
+        updatePaginationDisplay();
     }
 }
 
+
 function firstPage() {
     currentPage = 1;
-    loadUsers();
+    loadUsers(currentPage, itemsPerPage);
+    updatePaginationDisplay();
 }
 
 function lastPage() {
     currentPage = totalPages;
-    loadUsers();
+    loadUsers(currentPage, itemsPerPage);
+    updatePaginationDisplay();
 }
