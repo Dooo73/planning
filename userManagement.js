@@ -4,6 +4,7 @@ let itemsPerPage = 10;
 let totalUsers; // Le nombre total d'utilisateurs dans la base de données
 let totalPages; // Le nombre total de pages
 
+
 document.addEventListener('DOMContentLoaded', async () => {
     await loadUsers();
 
