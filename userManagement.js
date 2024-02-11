@@ -360,10 +360,12 @@ async function loadUsers(page = currentPage, limit = itemsPerPage) {
         totalUsers = responseData.totalUsers;
         totalPages = Math.ceil(totalUsers / itemsPerPage);
 
-        updateTableDisplay(); // Mise à jour de l'affichage avec les utilisateurs chargés
+        updateTableDisplay();
+        updatePaginationDisplay(); // Mise à jour de l'affichage avec les utilisateurs chargés
     } else {
         console.error('Erreur lors du chargement des utilisateurs');
     }
+
 }
 
 // Fonction pour trier les utilisateurs et mettre à jour l'affichage
@@ -376,11 +378,16 @@ function sortTable(field) {
     currentSortField = field;
 
     users.sort((a, b) => {
-        let valueA = a[field];
-        let valueB = b[field];
+        let valueA, valueB;
 
-        if (typeof valueA === 'string') valueA = valueA.toLowerCase();
-        if (typeof valueB === 'string') valueB = valueB.toLowerCase();
+        // Si le tri est basé sur "fullName", utilise seulement "lastName" pour le tri
+        if (field === 'fullName') {
+            valueA = a.lastName.toLowerCase();
+            valueB = b.lastName.toLowerCase();
+        } else {
+            valueA = a[field].toLowerCase();
+            valueB = b[field].toLowerCase();
+        }
 
         return sortDirection === 'asc' ? (valueA > valueB ? 1 : -1) : (valueA < valueB ? 1 : -1);
     });
@@ -388,6 +395,7 @@ function sortTable(field) {
     updateTableDisplay(); // Mise à jour de l'affichage après le tri
     updateSortIcons(field, sortDirection); // Mise à jour des icônes de tri
 }
+
 
 // Mise à jour de l'affichage du tableau avec les utilisateurs triés
 function updateTableDisplay() {
