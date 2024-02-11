@@ -52,6 +52,29 @@ button[type="submit"]:hover {
 
 
 /* Styles spécifiques pour userManagement.html */
+
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.users-table th, .users-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+.users-table th {
+    background-color: #f9f9f9;
+}
+
+.fas.fa-sort {
+    cursor: pointer;
+    color: #333; /* Couleur des icônes */
+}
+
+
+
 .user-list {
     margin-top: 20px;
 }

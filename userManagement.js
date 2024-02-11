@@ -3,7 +3,9 @@ let currentPage = 1;
 let itemsPerPage = 10;
 let totalUsers; // Le nombre total d'utilisateurs dans la base de données
 let totalPages; // Le nombre total de pages
-
+let users = []; // Liste des utilisateurs chargée
+let sortDirection = 'asc'; // Direction du tri
+let currentSortField = ''; // Champ actuel de tri
 
 document.addEventListener('DOMContentLoaded', async () => {
     await loadUsers();
@@ -341,6 +343,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 
 
+// Fonction pour charger les utilisateurs depuis le serveur
 async function loadUsers(page = currentPage, limit = itemsPerPage) {
     const token = localStorage.getItem('token');
     const response = await fetch(`http://localhost:3000/api/users?page=${page}&limit=${limit}`, {
@@ -353,33 +356,87 @@ async function loadUsers(page = currentPage, limit = itemsPerPage) {
 
     if (response.ok) {
         const responseData = await response.json();
-        const users = responseData.users; 
+        users = responseData.users; // Mise à jour de la liste globale des utilisateurs
         totalUsers = responseData.totalUsers;
         totalPages = Math.ceil(totalUsers / itemsPerPage);
 
-        // Vider la liste existante avant d'ajouter les nouveaux utilisateurs
-        const usersList = document.getElementById('usersList');
-        usersList.innerHTML = ''; // Ajoute cette ligne pour vider la liste existante
-
-        // Ajoute ensuite les nouveaux utilisateurs
-        usersList.innerHTML = users.map(user => `
-            <div class="user-item">
-                <span>${user.firstName} ${user.lastName} - ${user.role} - ${user.username}</span>
-                <div class="user-actions">
-                    <span class="user-status ${user.status === 'ACTIF' ? 'status-actif' : 'status-inactif'}">${user.status}</span>
-                    <button class="button-voir" onclick="viewUser(${user.id})">Voir</button>
-                    <button class="button-modifier" onclick="editUser(${user.id})">Modifier</button>
-                    <button class="button-supprimer" onclick="deleteUser(${user.id}, '${user.firstName} ${user.lastName}')">Supprimer</button>
-                </div>
-            </div>
-        `).join('');
-
-        updatePaginationDisplay();
+        updateTableDisplay(); // Mise à jour de l'affichage avec les utilisateurs chargés
     } else {
         console.error('Erreur lors du chargement des utilisateurs');
     }
 }
 
+// Fonction pour trier les utilisateurs et mettre à jour l'affichage
+function sortTable(field) {
+    if (currentSortField === field) {
+        sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+    } else {
+        sortDirection = 'asc';
+    }
+    currentSortField = field;
+
+    users.sort((a, b) => {
+        let valueA = a[field];
+        let valueB = b[field];
+
+        if (typeof valueA === 'string') valueA = valueA.toLowerCase();
+        if (typeof valueB === 'string') valueB = valueB.toLowerCase();
+
+        return sortDirection === 'asc' ? (valueA > valueB ? 1 : -1) : (valueA < valueB ? 1 : -1);
+    });
+
+    updateTableDisplay(); // Mise à jour de l'affichage après le tri
+    updateSortIcons(field, sortDirection); // Mise à jour des icônes de tri
+}
+
+// Mise à jour de l'affichage du tableau avec les utilisateurs triés
+function updateTableDisplay() {
+    let tableHTML = `<table class="users-table">
+    <tr>
+        <th data-sort="username" onclick="sortTable('username')">Identifiant <i class="fas fa-sort"></i></th>
+        <th data-sort="fullName" onclick="sortTable('fullName')">Nom complet <i class="fas fa-sort"></i></th>
+        <th data-sort="role" onclick="sortTable('role')">Rôle <i class="fas fa-sort"></i></th>
+        <th data-sort="status" onclick="sortTable('status')">Statut <i class="fas fa-sort"></i></th>
+        <th>Actions</th>
+    </tr>`;
+
+    users.forEach(user => {
+        tableHTML += `<tr>
+                        <td>${user.username}</td>
+                        <td>${user.lastName} ${user.firstName}</td>
+                        <td>${user.role}</td>
+                        <td class="user-status ${user.status === 'ACTIF' ? 'status-actif' : 'status-inactif'}">${user.status}</td>
+                        <td>
+                            <button class="button-voir" onclick="viewUser(${user.id})">Voir</button>
+                            <button class="button-modifier" onclick="editUser(${user.id})">Modifier</button>
+                            <button class="button-supprimer" onclick="deleteUser(${user.id}, '${user.firstName} ${user.lastName}')">Supprimer</button>
+                        </td>
+                    </tr>`;
+    });
+
+    tableHTML += `</table>`;
+    const usersList = document.getElementById('usersList');
+    usersList.innerHTML = tableHTML;
+}
+
+// Mise à jour des icônes de tri en fonction du champ et de la direction du tri
+function updateSortIcons(sortedField, direction) {
+    document.querySelectorAll('.fa-sort').forEach(icon => {
+        icon.classList.remove('fa-sort-up', 'fa-sort-down');
+        const parentTh = icon.closest('th');
+        if (parentTh && parentTh.getAttribute('data-sort') === sortedField) {
+            const className = direction === 'asc' ? 'fa-sort-down' : 'fa-sort-up';
+            icon.classList.add(className);
+        }
+    });
+}
+
+document.querySelectorAll('.fas.fa-sort').forEach(icon => {
+    icon.classList.remove('fa-sort-up', 'fa-sort-down');
+    if (icon.parentElement.getAttribute('data-sort') === field) {
+        icon.classList.add(sortDirection === 'asc' ? 'fa-sort-up' : 'fa-sort-down');
+    }
+});
 
 
 function updatePaginationDisplay() {
@@ -592,7 +649,6 @@ var nextPositionNumber = 2;
 // ...
 
 // Fonction pour gérer l'ajout de postes supplémentaires
-
 function addAdditionalPosition() {
     var buttonAddPosition = document.getElementById('addPositionButton');
     var labelPosition1 = document.getElementById('labelPosition1'); // Assure-toi d'avoir un élément avec cet ID
