@@ -40,12 +40,14 @@ const loginUser = async (req, res) => {
 // affiche la liste des utilisateurs
 const listUsers = async (req, res) => {
     try {
-        const limit = parseInt(req.query.limit) || 20; // Nombre d'utilisateurs par page
+        const limit = parseInt(req.query.limit) || 10; // Nombre d'utilisateurs par page
         const page = parseInt(req.query.page) || 1;    // Numéro de la page
         const offset = (page - 1) * limit;             // Calcul de l'offset
+        const tenantId = req.user.tenantId; // Assumant que tu as extrait le tenantId de l'utilisateur connecté et l'as ajouté à req.user dans un middleware d'authentification
 
-        // Récupère les utilisateurs de la base de données avec pagination
+        // Récupère les utilisateurs de la base de données avec pagination et filtrage par tenantId
         const { rows, count } = await UserModel.findAndCountAll({
+            where: { tenantId: tenantId }, // Filtre pour renvoyer uniquement les utilisateurs du même tenant
             limit: limit,
             offset: offset
         });
@@ -65,10 +67,12 @@ const listUsers = async (req, res) => {
 };
 
 
-// Fonction pour créer un nouvel utilisateur
+
 const createUser = async (req, res) => {
     try {
         const { username, password, role, firstName, lastName, phoneNumber, status, position, position2, position3 } = req.body;
+        // Récupérer le tenantId du superviseur à partir des informations stockées dans req.user
+        const tenantId = req.user.tenantId;
 
         // Vérifier si l'utilisateur existe déjà
         const existingUser = await UserModel.findOne({ where: { username } });
@@ -76,10 +80,10 @@ const createUser = async (req, res) => {
             return res.status(400).json({ error: "Cet Identifiant existe déjà." });
         }
 
-        // Hache le mot de passe avant de le stocker dans la base de données
+        // Hacher le mot de passe avant de le stocker dans la base de données
         const hashedPassword = await bcrypt.hash(password, saltRounds);
 
-        // Crée un nouvel utilisateur avec le mot de passe haché
+        // Crée un nouvel utilisateur avec le mot de passe haché et le tenantId récupéré
         const newUser = await UserModel.create({
             username,
             password: hashedPassword,
@@ -90,7 +94,8 @@ const createUser = async (req, res) => {
             status: status || 'ACTIF',
             position,
             position2,
-            position3
+            position3,
+            tenantId // Utiliser le tenantId récupéré pour associer l'utilisateur à l'entreprise du superviseur
         });
 
         // Envoie une réponse de succès
@@ -100,6 +105,7 @@ const createUser = async (req, res) => {
         res.status(500).json({ error: error.message });
     }
 };
+
 
 // Fonction pour supprimer un utilisateur
 const deleteUser = async (req, res) => {

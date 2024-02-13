@@ -342,11 +342,14 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 
 
-
 // Fonction pour charger les utilisateurs depuis le serveur
 async function loadUsers(page = currentPage, limit = itemsPerPage) {
     const token = localStorage.getItem('token');
-    const response = await fetch(`http://localhost:3000/api/users?page=${page}&limit=${limit}`, {
+    // Assumons que le tenantId est stocké dans le localStorage après la connexion de l'utilisateur
+    const tenantId = localStorage.getItem('tenantId');
+    const url = `http://localhost:3000/api/users?page=${page}&limit=${limit}&tenantId=${tenantId}`;
+
+    const response = await fetch(url, {
         method: 'GET',
         headers: {
             'Authorization': `Bearer ${token}`,
