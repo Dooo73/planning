@@ -40,31 +40,34 @@ const loginUser = async (req, res) => {
 // affiche la liste des utilisateurs
 const listUsers = async (req, res) => {
     try {
-        const limit = parseInt(req.query.limit) || 10; // Nombre d'utilisateurs par page
-        const page = parseInt(req.query.page) || 1;    // Numéro de la page
-        const offset = (page - 1) * limit;             // Calcul de l'offset
-        const tenantId = req.user.tenantId; // Assumant que tu as extrait le tenantId de l'utilisateur connecté et l'as ajouté à req.user dans un middleware d'authentification
+        const all = req.query.all; // Nouveau
+        const limit = all ? undefined : parseInt(req.query.limit) || 10;
+        const page = all ? undefined : parseInt(req.query.page) || 1;
+        const offset = page ? (page - 1) * limit : 0; // Ajusté pour gérer l'absence de pagination
+        const tenantId = req.user.tenantId;
 
-        // Récupère les utilisateurs de la base de données avec pagination et filtrage par tenantId
-        const { rows, count } = await UserModel.findAndCountAll({
-            where: { tenantId: tenantId }, // Filtre pour renvoyer uniquement les utilisateurs du même tenant
-            limit: limit,
-            offset: offset
-        });
+        let queryOptions = {
+            where: { tenantId: tenantId },
+        };
+        
+        if (!all) { // Ajoute la pagination uniquement si 'all' n'est pas spécifié
+            queryOptions.limit = limit;
+            queryOptions.offset = offset;
+        }
 
-        // Calcul du nombre total de pages
-        const totalPages = Math.ceil(count / limit);
+        const { rows, count } = await UserModel.findAndCountAll(queryOptions);
 
         res.status(200).json({ 
             users: rows, 
-            totalUsers: count, 
-            totalPages: totalPages,
-            currentPage: page 
+            totalUsers: count,
+            totalPages: all ? 1 : Math.ceil(count / limit),
+            currentPage: page || 1
         });
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
 };
+
 
 
 

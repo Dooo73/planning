@@ -8,7 +8,7 @@ let sortDirection = 'asc'; // Direction du tri
 let currentSortField = ''; // Champ actuel de tri
 
 document.addEventListener('DOMContentLoaded', async () => {
-    await loadUsers();
+    await loadAllUsers();
 
     // Ajouter des écouteurs d'événements pour chaque champ du formulaire, active le bouton modifier l'utilisateur
     document.querySelectorAll('#addUserForm input, #addUserForm select').forEach(element => {
@@ -216,7 +216,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 });
 
                 if (response.ok) {
-                    await loadUsers();
+                    await loadAllUsers();
                     document.getElementById('addUserModal').style.display = 'none';
                     showConfirmationModal();
                 } else {
@@ -249,7 +249,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (response.ok) {
                 document.getElementById('successMessage').textContent = 'Utilisateur supprimé avec succès.';
                 document.getElementById('successModal').style.display = 'block';
-                await loadUsers();
+                await loadAllUsers();
             } else {
                 const errorResponse = await response.json();
                 // Gérer l'affichage des messages d'erreur ici
@@ -342,12 +342,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 
 
-// Fonction pour charger les utilisateurs depuis le serveur
-async function loadUsers(page = currentPage, limit = itemsPerPage) {
+// Fonction pour charger tous les utilisateurs depuis le serveur
+async function loadAllUsers() {
     const token = localStorage.getItem('token');
-    // Assumons que le tenantId est stocké dans le localStorage après la connexion de l'utilisateur
     const tenantId = localStorage.getItem('tenantId');
-    const url = `http://localhost:3000/api/users?page=${page}&limit=${limit}&tenantId=${tenantId}`;
+        const url = `http://localhost:3000/api/users?all=true&tenantId=${tenantId}`;
+
 
     const response = await fetch(url, {
         method: 'GET',
@@ -359,16 +359,15 @@ async function loadUsers(page = currentPage, limit = itemsPerPage) {
 
     if (response.ok) {
         const responseData = await response.json();
-        users = responseData.users; // Mise à jour de la liste globale des utilisateurs
+        users = responseData.users; // Mise à jour de la liste globale des utilisateurs avec tous les utilisateurs chargés
         totalUsers = responseData.totalUsers;
         totalPages = Math.ceil(totalUsers / itemsPerPage);
-
-        updateTableDisplay();
-        updatePaginationDisplay(); // Mise à jour de l'affichage avec les utilisateurs chargés
+        currentPage = 1; // Reset à la première page
+        updateTableDisplay();// Mise à jour initiale de l'affichage
+        updatePaginationDisplay(); 
     } else {
         console.error('Erreur lors du chargement des utilisateurs');
     }
-
 }
 
 // Fonction pour trier les utilisateurs et mettre à jour l'affichage
@@ -402,16 +401,21 @@ function sortTable(field) {
 
 // Mise à jour de l'affichage du tableau avec les utilisateurs triés
 function updateTableDisplay() {
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const endIndex = startIndex + itemsPerPage;
+    const usersToDisplay = users.slice(startIndex, endIndex); // Sélectionne seulement les utilisateurs pour la page actuelle
+
     let tableHTML = `<table class="users-table">
     <tr>
-        <th data-sort="username" onclick="sortTable('username')">Identifiant <i class="fas fa-sort"></i></th>
-        <th data-sort="fullName" onclick="sortTable('fullName')">Nom complet <i class="fas fa-sort"></i></th>
-        <th data-sort="role" onclick="sortTable('role')">Rôle <i class="fas fa-sort"></i></th>
-        <th data-sort="status" onclick="sortTable('status')">Statut <i class="fas fa-sort"></i></th>
-        <th>Actions</th>
+        <th class="username"><span class="sortable-header" data-sort="username" onclick="sortTable('username')">Identifiant <i class="fas fa-sort"></i></span></th>
+        <th class="fullName"><span class="sortable-header" data-sort="fullName" onclick="sortTable('fullName')">Nom complet <i class="fas fa-sort"></i></span></th>
+        <th class="role"><span class="sortable-header" data-sort="role" onclick="sortTable('role')">Rôle <i class="fas fa-sort"></i></span></th>
+        <th class="status"><span class="sortable-header" data-sort="status" onclick="sortTable('status')">Statut <i class="fas fa-sort"></i></span></th>
+        <th class="actions">Actions</th>
     </tr>`;
 
-    users.forEach(user => {
+    // Utilise `usersToDisplay` au lieu de `users` pour générer les lignes du tableau
+    usersToDisplay.forEach(user => {
         tableHTML += `<tr>
                         <td>${user.username}</td>
                         <td>${user.lastName} ${user.firstName}</td>
@@ -430,17 +434,28 @@ function updateTableDisplay() {
     usersList.innerHTML = tableHTML;
 }
 
+
 // Mise à jour des icônes de tri en fonction du champ et de la direction du tri
 function updateSortIcons(sortedField, direction) {
-    document.querySelectorAll('.fa-sort').forEach(icon => {
+    // Supprime les classes des icônes précédentes
+    document.querySelectorAll('.sortable-header i').forEach(icon => {
         icon.classList.remove('fa-sort-up', 'fa-sort-down');
-        const parentTh = icon.closest('th');
-        if (parentTh && parentTh.getAttribute('data-sort') === sortedField) {
+    });
+
+    // Trouve l'élément span correspondant au champ actuellement trié
+    const currentSortSpan = document.querySelector(`.sortable-header[data-sort="${sortedField}"]`);
+
+    if (currentSortSpan) {
+        const icon = currentSortSpan.querySelector('i');
+        if (icon) {
+            // Ajoute la classe appropriée à l'icône pour indiquer la direction du tri
             const className = direction === 'asc' ? 'fa-sort-down' : 'fa-sort-up';
             icon.classList.add(className);
         }
-    });
+    }
 }
+
+
 
 document.querySelectorAll('.fas.fa-sort').forEach(icon => {
     icon.classList.remove('fa-sort-up', 'fa-sort-down');
@@ -920,7 +935,7 @@ async function updateUserForm() {
         try {
             const responseData = JSON.parse(responseText);
             if (response.ok) {
-                await loadUsers();
+                await loadAllUsers();
                 document.getElementById('addUserModal').style.display = 'none';
                 showConfirmationModal2();
                 document.getElementById('errorMessage').textContent = '';
@@ -1053,9 +1068,12 @@ async function resetPassword(userId, newPassword) {
 
 document.getElementById('displayCount').addEventListener('change', function() {
     itemsPerPage = parseInt(this.value);
-    currentPage = 1;
-    loadUsers(currentPage, itemsPerPage);
+    totalPages = Math.ceil(totalUsers / itemsPerPage); // Recalcule le nombre total de pages
+    currentPage = 1; // Réinitialise à la première page pour éviter d'être hors limites
+    updateTableDisplay(); // Met à jour l'affichage avec les utilisateurs actuels
+    updatePaginationDisplay(); // Met à jour l'affichage du nombre de pages
 });
+
 
     document.getElementById('firstPage').addEventListener('click', firstPage);
     document.getElementById('prevPage').addEventListener('click', previousPage);
@@ -1063,32 +1081,35 @@ document.getElementById('displayCount').addEventListener('change', function() {
     document.getElementById('lastPage').addEventListener('click', lastPage);
 
 
-
-function nextPage() {
-    if (currentPage < totalPages) {
-        currentPage++;
-        loadUsers(currentPage, itemsPerPage);
-        updatePaginationDisplay();
+    function nextPage() {
+        if (currentPage < totalPages) {
+            currentPage++;
+            updateTableDisplay(); // Met à jour l'affichage avec les utilisateurs actuels
+            updatePaginationDisplay(); // Met à jour l'affichage des boutons et du numéro de page
+            updateSortIcons(currentSortField, sortDirection); // Réapplique l'indication visuelle
+        }
     }
-}
-
-function previousPage() {
-    if (currentPage > 1) {
-        currentPage--;
-        loadUsers(currentPage, itemsPerPage);
-        updatePaginationDisplay();
+    
+    function previousPage() {
+        if (currentPage > 1) {
+            currentPage--;
+            updateTableDisplay();
+            updatePaginationDisplay();
+            updateSortIcons(currentSortField, sortDirection); 
+        }
     }
-}
-
-
-function firstPage() {
-    currentPage = 1;
-    loadUsers(currentPage, itemsPerPage);
-    updatePaginationDisplay();
-}
-
-function lastPage() {
-    currentPage = totalPages;
-    loadUsers(currentPage, itemsPerPage);
-    updatePaginationDisplay();
-}
+    
+    function firstPage() {
+        currentPage = 1;
+        updateTableDisplay();
+        updatePaginationDisplay();
+        updateSortIcons(currentSortField, sortDirection); 
+    }
+    
+    function lastPage() {
+        currentPage = totalPages;
+        updateTableDisplay();
+        updatePaginationDisplay();
+        updateSortIcons(currentSortField, sortDirection); 
+    }
+    
