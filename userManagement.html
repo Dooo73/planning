@@ -8,10 +8,17 @@
 </head>
 <body>
     <div id="userManagementApp">
-        <h1>Gestion des utilisateurs</h1>
+        <div class="title-banner">
+            <h1>Gestion des utilisateurs</h1>
+        </div>
         <button id="addUserButton" class="button-ajouter">Ajouter un utilisateur</button>
 
-     
+        <div class="search-container">
+            <label for="userSearch" id="searchLabel">Rechercher un utilisateur :</label>
+            <input type="text" id="userSearch" placeholder="Identifiant, Nom ou Prénom">
+            <button id="clearSearch" onclick="clearSearch()">×</button>
+        </div>
+       
 
         <div class="user-list" id="usersList">
           <!-- Les utilisateurs seront injectés ici par JavaScript -->

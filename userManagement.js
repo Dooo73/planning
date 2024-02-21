@@ -400,21 +400,21 @@ function sortTable(field) {
 
 
 // Mise à jour de l'affichage du tableau avec les utilisateurs triés
-function updateTableDisplay() {
+function updateTableDisplay(displayedUsers = users) {
     const startIndex = (currentPage - 1) * itemsPerPage;
-    const endIndex = startIndex + itemsPerPage;
-    const usersToDisplay = users.slice(startIndex, endIndex); // Sélectionne seulement les utilisateurs pour la page actuelle
+    const endIndex = Math.min(startIndex + itemsPerPage, displayedUsers.length); // Assure-toi de ne pas dépasser la longueur de la liste
+    const usersToDisplay = displayedUsers.slice(startIndex, endIndex); // Sélectionne les utilisateurs pour la page actuelle à partir des utilisateurs filtrés
 
     let tableHTML = `<table class="users-table">
     <tr>
         <th class="username"><span class="sortable-header" data-sort="username" onclick="sortTable('username')">Identifiant <i class="fas fa-sort"></i></span></th>
         <th class="fullName"><span class="sortable-header" data-sort="fullName" onclick="sortTable('fullName')">Nom complet <i class="fas fa-sort"></i></span></th>
-        <th class="role"><span class="sortable-header" data-sort="role" onclick="sortTable('role')">Rôle <i class="fas fa-sort"></i></span></th>
+        <th class="role"><span class="sortable-header" data-sort="role" onclick="sortTable('role')">Niveau d'accès <i class="fas fa-sort"></i></span></th>
         <th class="status"><span class="sortable-header" data-sort="status" onclick="sortTable('status')">Statut <i class="fas fa-sort"></i></span></th>
         <th class="actions">Actions</th>
     </tr>`;
 
-    // Utilise `usersToDisplay` au lieu de `users` pour générer les lignes du tableau
+    // Génère les lignes du tableau pour les utilisateurs à afficher
     usersToDisplay.forEach(user => {
         tableHTML += `<tr>
                         <td>${user.username}</td>
@@ -432,6 +432,10 @@ function updateTableDisplay() {
     tableHTML += `</table>`;
     const usersList = document.getElementById('usersList');
     usersList.innerHTML = tableHTML;
+
+    // Mettre à jour le nombre total de pages et l'affichage de la pagination si nécessaire
+    totalPages = Math.ceil(displayedUsers.length / itemsPerPage);
+    updatePaginationDisplay(); // Assure-toi que cette fonction ajuste l'affichage de la pagination en fonction de totalPages
 }
 
 
@@ -1112,4 +1116,52 @@ document.getElementById('displayCount').addEventListener('change', function() {
         updatePaginationDisplay();
         updateSortIcons(currentSortField, sortDirection); 
     }
+
+
+    document.getElementById('userSearch').addEventListener('input', function() {
+        const searchValue = this.value.toLowerCase();
+        
+                            // Vérifie si le champ de recherche est vide
+                    if (this.value.length > 0) {
+                        document.getElementById('clearSearch').style.display = 'block';
+                    } else {
+                        document.getElementById('clearSearch').style.display = 'none';
+                    }
+               
+
+        // Filtrer la liste complète des utilisateurs basée sur la recherche
+        const filteredUsers = users.filter(user => {
+            const username = user.username ? user.username.toLowerCase() : '';
+            const fullName = user.lastName && user.firstName ? (user.lastName + ' ' + user.firstName).toLowerCase() : '';
+            const role = user.role ? user.role.toLowerCase() : '';
+    
+            return username.includes(searchValue) || fullName.includes(searchValue) || role.includes(searchValue);
+        });
+    
+        // Met à jour le nombre total d'utilisateurs filtrés et le nombre total de pages
+        totalUsers = filteredUsers.length;
+        totalPages = Math.ceil(totalUsers / itemsPerPage);
+        currentPage = 1; // Réinitialise à la première page pour la nouvelle recherche
+    
+       
+        updateTableDisplay(filteredUsers); 
+        updatePaginationDisplay(); // Met à jour la pagination selon les nouveaux résultats
+    });
+    
+    function clearSearch() {
+        // Efface le contenu du champ de recherche
+        document.getElementById('userSearch').value = '';
+        
+        // Masque la croix
+        document.getElementById('clearSearch').style.display = 'none';
+        
+        // Optionnel : remet le focus sur le champ de recherche après réinitialisation
+        document.getElementById('userSearch').focus();
+
+        loadAllUsers();
+    }
+    
+    
+// Initialiser l'état de la croix au chargement de la page
+document.getElementById('clearSearch').style.display = document.getElementById('userSearch').value.length > 0 ? 'block' : 'none';
     
