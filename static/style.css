@@ -43,6 +43,19 @@ button[type="submit"]:hover {
 }
 
 
+.navigation-buttons button {
+    background-color: #4CAF50; /* Couleur de fond */
+    color: white; /* Couleur du texte */
+    padding: 10px 20px; /* Espacement intérieur */
+    border: none; /* Pas de bordure */
+    border-radius: 5px; /* Bords arrondis */
+    cursor: pointer; /* Change le curseur pour indiquer la possibilité de cliquer */
+
+}
+
+.navigation-buttons button:hover {
+    background-color: #45a049; /* Couleur de fond au survol */
+}
 
 
 
@@ -869,10 +882,10 @@ button[type="submit"]:hover {
 
 /* style spécifique pour planning */
 body {
-    font-family: Arial, sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+    background-color: #f4f4f4; /* Fond plus doux pour reposer les yeux */
 }
 
 /* Styles pour le conteneur principal */
@@ -882,15 +895,19 @@ body {
     grid-template-rows: 70px 70px 250px;
     gap: 10px;
     padding: 10px;
-    background-color: #692ac7;
+    background-color: #fff; /* Fond blanc pour les contenus principaux */
     width: 80%;
     margin: 20px auto;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1); /* Ajoute une ombre subtile pour du relief */
+
 }
 
 /* Styles généraux pour toutes les cellules de fond */
 .cell-back {
-    background-color: #fff;
-    border: 1px solid #ddd;
+    background-color: #ffffff;
+    border-radius: 5px; /* Adoucit les coins */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Ombre légère pour du relief */
+    overflow: hidden; /* Garde tout le contenu à l'intérieur des coins arrondis */
 }
 
 .text-cell-pf,
@@ -1149,4 +1166,38 @@ body {
 /* Autres styles */
 .commentaire {
     margin-top: 20px;
+}
+
+
+
+
+
+/*style spécifique pour planning */
+
+.services-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px; /* Espacement entre les boutons */
+    padding: 20px; /* Espacement autour du conteneur */
+}
+
+.service-btn {
+    background-color: #4CAF50; /* Couleur par défaut, sera remplacée */
+    color: white;
+    border: none;
+    border-radius: 5px; /* Bords arrondis */
+    padding: 20px 40px; /* Gros boutons */
+    font-size: 20px; /* Texte plus grand */
+    cursor: pointer; /* Indique que le bouton est cliquable */
+    transition: background-color 0.3s; /* Transition douce pour le survol */
+}
+
+#convoi-funeraire { background-color: #3498db; } /* Bleu */
+#transport-corps { background-color: #f1c40f; } /* Rouge */
+#exhumation { background-color: #e74c3c; } /* Jaune */
+#travaux-marbrerie { background-color: #9b59b6; } /* Violet */
+
+.service-btn:hover {
+    opacity: 0.8; /* Effet au survol */
 }

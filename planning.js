@@ -21,16 +21,23 @@ let currentDate = new Date();
 updateDate();
 
 
-// Fonction pour vérifier le rôle et afficher le bouton si l'utilisateur est un superviseur
-function displayUserManagementButton() {
+// Fonction pour vérifier le rôle et afficher les boutons appropriés
+function displayButtonsBasedOnUserRole() {
     const userRole = localStorage.getItem('userRole');
-    if (userRole === 'SUPERVISEUR') {
-        const userManagementButton = document.getElementById('userManagementButton');
-        if (userManagementButton) {
-            userManagementButton.style.display = 'block';
-        }
+    
+    const userManagementButton = document.getElementById('userManagementButton');
+    const nouveauServiceButton = document.getElementById('nouveauServiceButton'); // Assure-toi que l'ID correspond à ton nouveau bouton
+
+    // Affiche le bouton de gestion des utilisateurs uniquement pour les SUPERVISEURS
+    if (userRole === 'SUPERVISEUR' && userManagementButton) {
+        userManagementButton.style.display = 'block';
+    }
+    
+    // Affiche le bouton pour proposer un nouveau service pour les SUPERVISEURS et CONSEILLERS
+    if ((userRole === 'SUPERVISEUR' || userRole === 'CONSEILLER') && nouveauServiceButton) {
+        nouveauServiceButton.style.display = 'block';
     }
 }
 
 // Appelle cette fonction au chargement de la page
-displayUserManagementButton();
+displayButtonsBasedOnUserRole();
