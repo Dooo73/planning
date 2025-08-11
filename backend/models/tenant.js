@@ -1,14 +1,10 @@
 module.exports = (sequelize, DataTypes) => {
-    const Tenant = sequelize.define('tenant', {
-      // Définition des champs pour le tenant
-      // Par exemple:
-      name: {
-        type: DataTypes.STRING,
-        allowNull: false
-      }
-      // Ajoute d'autres champs nécessaires ici
-    });
-  
-    return Tenant;
-  };
-  
+  const Tenant = sequelize.define('Tenant', {
+    id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },
+    name: { type: DataTypes.STRING, allowNull: false }
+  }, {
+    tableName: 'tenants',
+    timestamps: true
+  });
+  return Tenant;
+};

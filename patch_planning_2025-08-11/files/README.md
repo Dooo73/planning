@@ -1,0 +1,34 @@
+# Planning PF – Setup rapide
+
+## Prérequis
+- Node.js 22.x (ou 20.x)
+- PostgreSQL 14+
+
+## Configuration
+1. Copier `.env.example` vers `.env`, puis renseigner les variables (DB, JWT_SECRET).
+2. Créer la base `planning_db`.
+
+## Install
+```bash
+npm install
+```
+
+## Migrations
+```bash
+npm run db:migrate
+```
+
+## Lancer l'API seule (optionnel)
+```bash
+npm run api
+```
+
+## Lancer l'app Electron (qui démarre aussi l'API)
+```bash
+npm start
+```
+
+## Tests
+```bash
+npm test
+```

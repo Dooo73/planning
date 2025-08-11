@@ -1,11 +1,17 @@
-// Importe Sequelize
-const Sequelize = require('sequelize');
+require('dotenv').config();
+const { Sequelize } = require('sequelize');
 
-// Configure la connexion à la base de données
-const sequelize = new Sequelize('base_donnes_planning', 'do', '8092', {
-  host: 'localhost',
-  dialect: 'postgres',
-});
+const sequelize = new Sequelize(
+  process.env.DB_NAME,
+  process.env.DB_USER,
+  process.env.DB_PASSWORD,
+  {
+    host: process.env.DB_HOST || 'localhost',
+    port: process.env.DB_PORT ? Number(process.env.DB_PORT) : 5432,
+    dialect: 'postgres',
+    timezone: 'Europe/Paris',
+    logging: process.env.NODE_ENV === 'development' ? console.log : false,
+  }
+);
 
-// Exporte l'instance de Sequelize
 module.exports = sequelize;
